@@ -5,7 +5,7 @@ The current 21-page manuscript adds exact generation on new attribute orders
 the original selected checkpoint without additional training. The supplied
 7,316-query specification and 705 original probe anchors remain exact.
 
-Release v1r5-supplement contains:
+Release v1r6-supplement contains:
 - Functional_Reachability_Systems.pdf
 - FRS_CFQ_Functional_Generalization_Supplement.zip (148 files; 72.16 MB)
 - SHA256SUMS.txt
@@ -20,3 +20,7 @@ embedded 16-page paper is historical. The full archive remains
 
 See evidence/CURRENT_SHA256SUMS.txt for current paper/supplement checksums and
 evidence/RELEASE_SHA256SUMS.txt for the original base-release checksums.
+
+This revision distinguishes target-wise uniqueness from empirical satisfaction
+and reports the causal control outcome within its registered budget.
+All experimental files, checkpoints, figures, and numerical results are unchanged.

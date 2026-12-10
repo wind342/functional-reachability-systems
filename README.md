@@ -4,7 +4,7 @@
 
 **Architecture Supplies the Family, Data Determine the Function**
 
-[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Current paper and supplement](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r5-supplement) · [Base evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
+[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Current paper and supplement](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r6-supplement) · [Base evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
 
 ![Functional Reachability Systems from Reach1 to Reach2](assets/reach_evolution.png)
 
@@ -56,7 +56,7 @@ scripts/
 ## Current manuscript and supplementary evidence
 
 The repository PDF is the **21-page v5 manuscript**. Release
-[`v1r5-supplement`](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r5-supplement) contains the updated PDF and a **72.16 MB**
+[`v1r6-supplement`](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r6-supplement) contains the updated PDF and a **72.16 MB**
 CFQ supplement with 148 files, complete generated outputs, three checkpoints,
 and standalone verification and GPU inference scripts. It adds functional
 construction and generalization evidence to the existing base release.
@@ -110,5 +110,5 @@ This is a public preprint and evidence release. Until a venue record is availabl
 
 ## Release status
 
-`v1r5-supplement` contains the current manuscript and added CFQ evidence; `v1r4` remains the base evidence archive. Failed runs, transient crossings, restored states, exhausted budgets, and negative controls remain in their registered evidence cells.
+`v1r6-supplement` contains the current manuscript and added CFQ evidence; `v1r4` remains the base evidence archive. Failed runs, transient crossings, restored states, exhausted budgets, and negative controls remain in their registered evidence cells.
 Paper, code, registered experiments, and auditable evidence for Functional Reachability Systems.
