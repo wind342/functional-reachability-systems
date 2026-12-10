@@ -73,7 +73,7 @@ Here $\mathcal L_D$ denotes violation of the specified functional constraints. D
 \{\arg\max_kY^k(q):Y\in\mathcal R(\mathcal A;D)\}=\{y_q\}.
 \label{eq:unique}
 \end{equation}
-Architecture supplies possible complete functions. Data remove functions incompatible with their joint constraints. Functional determination is therefore target-specific: many parameter states and internal implementations may remain, while every surviving complete function gives the same answer at $q$. This division is information-theoretic. For source state $S$, target $Y$, and deterministic interface $Z=T(S)$, the data-processing inequality gives
+Equation~\ref{eq:unique} defines target-wise uniqueness. Empirical acceptance measures satisfaction by the realized function. Architecture supplies possible complete functions. Data remove functions incompatible with their joint constraints. Functional determination is therefore target-specific: many parameter states and internal implementations may remain, while every surviving complete function gives the same answer at $q$. This division is information-theoretic. For source state $S$, target $Y$, and deterministic interface $Z=T(S)$, the data-processing inequality gives
 \begin{equation}
 I(Z;Y)\le I(S;Y).
 \label{eq:dpi}
@@ -378,13 +378,13 @@ Causal control & Four-operation pool & $0/3$ & $3/3$ \\
 \end{tabular}
 \end{table}
 
-Only the reachable architecture under the function-specifying pool satisfies
+Only Reach2 under the function-specifying pool satisfies
 both criteria. Its median counterfactual exact-path readout is 99.22\% at
 four steps and 97.66\% at eight; counterfactual switching and nuisance
 invariance are 98.44\% and 97.66\%, while the old-function retained fraction
 is $1.0$. The three failed cells isolate the missing condition: correlated
 targets do not determine the new function in Reach2, the same functional pool
-does not make that response reachable in the matched causal control, and
+does not yield that response in the matched causal control within the registered budget, and
 removing the old pool removes old-function residence.
 
 The three statements concern different objects. Compatible constraints cannot select a target outside $\mathcal R(\mathcal A)$. A large reachable family does not determine an answer while several members remain compatible with the data. A reachable and data-determined function does not appear when the optimizer never enters, or cannot remain inside, its capability region.
