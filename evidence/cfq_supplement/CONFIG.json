@@ -1,0 +1,31 @@
+{
+  "checkpoint": "output\\cfq_functional_controls_v5\\seed101\\best.pt",
+  "checkpoint_sha256": "8a9f8a1b4be314e6130f719d7cdafb71adea72d620c57ef63bacd82bcb4f1385",
+  "probe_sampling_seed": 1211,
+  "new_questions": 768,
+  "anchors": 705,
+  "families": {
+    "attribute_order": 256,
+    "entity_binding": 256,
+    "action_composition": 256
+  },
+  "candidate_counts": {
+    "entity_binding": 8612,
+    "attribute_order": 2870,
+    "action_composition": 3388
+  },
+  "no_new_question_in_v4_or_v5_pool": true,
+  "training_updates": 0,
+  "decoding": "existing cached greedy, maximum 160 new tokens",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "torch": "2.13.0+cu132",
+  "source_sha256": {
+    "data_private\\cfq_official\\processed\\mcd1_functional_controls_v5\\constraints.jsonl": "ffa981a5ba44963f96040592416e9de154da1c308271ba3d023c3ce4f5df8b9b",
+    "data_private\\cfq_official\\processed\\mcd1_goal_constraints_v4_final\\train_augmented.jsonl": "8397e22a816900351d0e3252b03097f557bb999f634838803c9848ae028fa500",
+    "output\\cfq_reach_semantic_closure_v2\\formal_mcd1\\uniform_s101\\vocab.json": "0d59bc18ce35d220663812e906c7427ef121885537aabd82c98fa3a6cb8b9722",
+    "experiments\\cfq_v5_generalization_probe_v1\\run_probe.py": "310f3a9da68427f2ced8475c822f780f8dbb89566d57065eaa4877118c3e94cf",
+    "experiments\\cfq_v5_generalization_probe_v1\\PROTOCOL.md": "0c71e9d6caf4da22664eb97e250fce7f040c3c59fa850bee436697e398694ee7",
+    "experiments\\cfq_reach_goal_constraints_v4\\run.py": "55fd249e649e7b8c46f5af3b06eaa40698754bc5eaeeaeed8461f651d9c05b5c",
+    "experiments\\cfq_reach_semantic_closure_v2\\model.py": "da44d955385799dbfe1144d13f1d6f426631097b36e7eff48e6e5820955939f2"
+  }
+}

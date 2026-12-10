@@ -199,7 +199,8 @@ series = [
 ]
 for name, source, color, linestyle, marker in series:
     updates, values = joint_trace(source)
-    ax.plot(updates, values, label=name, color=color, linestyle=linestyle, marker=marker, markersize=3.5, linewidth=1.4)
+    label = {"Random compact": "Compact", "Random wide": "Wide", "Pretrained wide": "Pretrained"}[name]
+    ax.plot(updates, values, label=label, color=color, linestyle=linestyle, marker=marker, markersize=3.5, linewidth=1.4)
 ax.axhline(64, color="#222222", linewidth=0.8, linestyle=":")
 ax.set_xlim(0, 8000)
 ax.set_ylim(-2, 68)
@@ -208,7 +209,7 @@ ax.set_ylabel("Complete joint readouts (of 64)")
 ax.set_title("Factorial acquisition", loc="left", fontweight="bold")
 ax.text(-0.13, 1.07, "C", transform=ax.transAxes, fontweight="bold", fontsize=10)
 ax.grid(color="#D6DCE5", linewidth=0.6)
-ax.legend(frameon=False, loc="lower right")
+ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.80))
 
 for output in [HERE / "fig8_data_determination.pdf", HERE / "fig8_data_determination.png"]:
     if output.suffix == ".png":

@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "original_manifest_verified": true,
+  "direct_text_recount": {
+    "provided_anchor": {
+      "correct": 705,
+      "rows": 705,
+      "accuracy": 1.0,
+      "unseen_program_rows": 0,
+      "unseen_program_correct": 0
+    },
+    "attribute_order": {
+      "correct": 256,
+      "rows": 256,
+      "accuracy": 1.0,
+      "unseen_program_rows": 0,
+      "unseen_program_correct": 0
+    },
+    "entity_binding": {
+      "correct": 42,
+      "rows": 256,
+      "accuracy": 0.1640625,
+      "unseen_program_rows": 255,
+      "unseen_program_correct": 41
+    },
+    "action_composition": {
+      "correct": 252,
+      "rows": 256,
+      "accuracy": 0.984375,
+      "unseen_program_rows": 248,
+      "unseen_program_correct": 244
+    }
+  },
+  "entity_breakdown": {
+    "M4": {
+      "rows": 40,
+      "correct": 11,
+      "wrong": 29,
+      "output_ids_M3": 26,
+      "output_ids_M2,M4": 1,
+      "output_ids_M1,M4": 1,
+      "output_ids_M5": 1
+    },
+    "M5": {
+      "rows": 49,
+      "correct": 31,
+      "wrong": 18,
+      "output_ids_M4": 10,
+      "output_ids_M3": 6,
+      "output_ids_M4,M5": 1,
+      "output_ids_M0,M5": 1
+    },
+    "M6": {
+      "rows": 48,
+      "correct": 0,
+      "wrong": 48,
+      "output_ids_M3": 24,
+      "output_ids_M4": 9,
+      "output_ids_M5": 15
+    },
+    "M7": {
+      "rows": 42,
+      "correct": 0,
+      "wrong": 42,
+      "output_ids_M3": 31,
+      "output_ids_M4": 7,
+      "output_ids_M5": 3,
+      "output_ids_M1,M4": 1
+    },
+    "M8": {
+      "rows": 46,
+      "correct": 0,
+      "wrong": 46,
+      "output_ids_M4": 9,
+      "output_ids_M1,M4": 1,
+      "output_ids_M3": 33,
+      "output_ids_M5": 3
+    },
+    "M9": {
+      "rows": 31,
+      "correct": 0,
+      "wrong": 31,
+      "output_ids_M5": 7,
+      "output_ids_M3": 13,
+      "output_ids_M0,M4": 2,
+      "output_ids_M4": 2,
+      "output_ids_M2": 2,
+      "output_ids_M1,M4": 1,
+      "output_ids_M1": 2,
+      "output_ids_M0": 2
+    }
+  },
+  "entity_errors_correct_if_only_entity_ids_are_abstracted": 212,
+  "old_pool_question_counts_containing_entity": {
+    "M0": 70601,
+    "M1": 97856,
+    "M2": 74428,
+    "M3": 43843,
+    "M4": 24740,
+    "M5": 17149,
+    "M6": 6348,
+    "M7": 5177,
+    "M8": 29,
+    "M9": 1
+  },
+  "action_errors": [
+    {
+      "question": "What male Italian cinematographer executive produced and edited M3",
+      "missing": [
+        "?x0 ns:film.producer.films_executive_produced M3"
+      ],
+      "extra": [
+        "?x0 ns:film.producer.film|ns:film.production_company.films M3"
+      ]
+    },
+    {
+      "question": "What male French film director executive produced and edited M1",
+      "missing": [
+        "?x0 ns:film.producer.films_executive_produced M1"
+      ],
+      "extra": [
+        "?x0 ns:film.producer.film|ns:film.production_company.films M1"
+      ]
+    },
+    {
+      "question": "Which female French film editor edited and executive produced M3",
+      "missing": [
+        "?x0 ns:film.producer.films_executive_produced M3"
+      ],
+      "extra": [
+        "?x0 ns:film.producer.film|ns:film.production_company.films M3"
+      ]
+    },
+    {
+      "question": "Which female French film editor executive produced and edited M3",
+      "missing": [
+        "?x0 ns:film.producer.films_executive_produced M3"
+      ],
+      "extra": [
+        "?x0 ns:film.producer.film|ns:film.production_company.films M3"
+      ]
+    }
+  ],
+  "note": "Entity abstraction is diagnostic only. It does not change any scored output."
+}

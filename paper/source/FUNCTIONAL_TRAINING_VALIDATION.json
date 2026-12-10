@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "strict_string_counts": {
+    "before_panel": {
+      "correct": 299,
+      "total": 920
+    },
+    "step500_panel": {
+      "correct": 913,
+      "total": 920
+    },
+    "selected_panel": {
+      "correct": 920,
+      "total": 920
+    },
+    "terminal_panel": {
+      "correct": 919,
+      "total": 920
+    },
+    "complete_domain": {
+      "correct": 7316,
+      "total": 7316
+    },
+    "old_before": {
+      "correct": 561,
+      "total": 1659
+    },
+    "old_after": {
+      "correct": 336,
+      "total": 1659
+    }
+  },
+  "complete_groups": {
+    "attributes": {
+      "groups": 144,
+      "rows_per_group": 48,
+      "complete": 144
+    },
+    "scope": {
+      "groups": 48,
+      "rows_per_group": 48,
+      "complete": 48
+    },
+    "named": {
+      "groups": 3,
+      "rows_per_group": 48,
+      "complete": 3
+    },
+    "atomic": {
+      "groups": 4,
+      "rows_per_group": 47,
+      "complete": 4
+    },
+    "direction": {
+      "groups": 2,
+      "rows_per_group": 48,
+      "complete": 2
+    }
+  },
+  "old_panel_transitions": {
+    "retained_correct": 237,
+    "lost_correct": 324,
+    "newly_correct": 99,
+    "both_wrong": 999
+  },
+  "actual_exposure_verified": 7316,
+  "predecessor_unchanged": true,
+  "selected_update": 1500,
+  "first_complete_seconds": 74.97747319999326,
+  "source_sha256": {
+    "output\\cfq_functional_controls_v5\\seed101\\before_panel_predictions.jsonl.gz": "4c369487f33ef588e654695c8a8df7e0d9e29ac5f9ab490128a2b26341270274",
+    "output\\cfq_functional_controls_v5\\seed101\\panel_step00500_predictions.jsonl.gz": "930637a22ac4f427ffa17ed9a4036307ab8c5ff73d5122b2f231d1486b99e4a3",
+    "output\\cfq_functional_controls_v5\\seed101\\panel_step01500_predictions.jsonl.gz": "960725e7c25c5b9d2810b897c02a7da7520554ec89edc99800a7e7e5ecac68b6",
+    "output\\cfq_functional_controls_v5\\seed101\\panel_step06000_predictions.jsonl.gz": "bc8bc6ecc23f5bee3751dadda185aa930089319bfa50e76bb9eef409d96d4447",
+    "output\\cfq_functional_controls_v5\\seed101\\FUNCTIONAL_OUTPUTS.jsonl.gz": "040d865a6d1b956e11506cdc3e78e25cd6078500ff7046d30597ec760f72e6e7",
+    "output\\cfq_reach_goal_constraints_v4\\diagnosis_v1\\provided_control_predictions.jsonl.gz": "718acf914a9478bd010b19ce430acc881f4ab380be984326a2c6e96ee4fa0750",
+    "output\\cfq_functional_controls_v5\\seed101\\old_provided_selected_predictions.jsonl.gz": "769860723182b38c4169f03d8d786b9ce6af199f0e57fa2704f666149ec016b4",
+    "output\\cfq_functional_controls_v5\\seed101\\SUMMARY.json": "0555ccb7e8997c771d8405bdb06f834626cef290a2fdaf49e713e5c68a6260f8",
+    "output\\cfq_functional_controls_v5\\seed101\\CONFIG.json": "0eac497bb0a0715d04a865bd9a6b3de0bb076da79ea0d57b58ced20d8f7edd0e",
+    "data_private\\cfq_official\\processed\\mcd1_functional_controls_v5\\MANIFEST.json": "a43ed02b85f2a5adbb6aa896257aee95e78e5853f9035f5c6fd1689fbb6ea066",
+    "data_private\\cfq_official\\processed\\mcd1_functional_controls_v5\\GROUPS.json": "d53aaef520148cd9786482883102c4e062e5581c87968472326d2fd188e1562a",
+    "output\\cfq_functional_controls_v5\\seed101\\EXPOSURE.json": "ac8983370a21c5e0320ba460689dde854a1c3d147da2e0fad2eee27e140bf901",
+    "experiments\\cfq_functional_controls_v5\\train_controls.py": "50816160301d8a2276906a97e02df3b34fc29b259dd1fcd6090b07d9d3c3e4ff",
+    "experiments\\cfq_functional_controls_v5\\PROTOCOL.md": "161fb831c15df6d7953cfe8b986f67808862879a44fdf3b865a2cb39c0e8574a",
+    "experiments\\cfq_functional_controls_v5\\build_data.py": "d692552244b589d22849e7e9fb9297295dc231c3dfb3fe46287fd24baf8df131"
+  }
+}

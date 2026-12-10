@@ -4,7 +4,7 @@
 
 **Architecture Supplies the Family, Data Determine the Function**
 
-[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Evidence release](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
+[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Current paper and supplement](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r5-supplement) · [Base evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
 
 ![Functional Reachability Systems from Reach1 to Reach2](assets/reach_evolution.png)
 
@@ -31,6 +31,8 @@ around fixed zero-parameter nonlinear separators. Capability is evaluated only a
 - With architecture and language-state initialization fixed, a readout-scoped balanced pool gives **128/128** place control, **124/128** joint opening control, and **15** opening forms.
 - A registered 2×2 architecture–data factorial isolates the conjunction: only Reach2 under the four-operation functional pool acquires the new capability while retaining the old one in **3/3 seeds**.
 
+- An unchanged 2.044M-parameter model completes **7,316/7,316** specified CFQ queries. Without further training it gives **256/256** on new attribute orders, **252/256** on new action combinations, and **42/256** on entity rebinding. [Probe details](evidence/cfq_supplement/RESULTS.md).
+
 The evidence supports a three-part decomposition:
 
 > Architecture supplies the reachable family. Data determine the surviving function. Optimization finds and stabilizes it.
@@ -51,7 +53,20 @@ scripts/
   join_full_evidence.py           Reassemble release parts losslessly
 ```
 
-## Evidence release
+## Current manuscript and supplementary evidence
+
+The repository PDF is the **21-page v5 manuscript**. Release
+[`v1r5-supplement`](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r5-supplement) contains the updated PDF and a **72.16 MB**
+CFQ supplement with 148 files, complete generated outputs, three checkpoints,
+and standalone verification and GPU inference scripts. It adds functional
+construction and generalization evidence to the existing base release.
+
+The v1r4 reviewer and full archives remain byte-for-byte unchanged. Their embedded
+PDF is the historical 16-page version; use the repository PDF or the new release
+for the current manuscript. Checksums for the new assets are in
+`evidence/CURRENT_SHA256SUMS.txt`.
+
+## Base evidence release
 
 Release [`v1r4`](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4) contains:
 
@@ -95,5 +110,5 @@ This is a public preprint and evidence release. Until a venue record is availabl
 
 ## Release status
 
-`v1r4` is the authoritative public release represented by this repository. Failed runs, transient crossings, restored states, exhausted budgets, and negative controls remain in their registered evidence cells.
+`v1r5-supplement` contains the current manuscript and added CFQ evidence; `v1r4` remains the base evidence archive. Failed runs, transient crossings, restored states, exhausted budgets, and negative controls remain in their registered evidence cells.
 Paper, code, registered experiments, and auditable evidence for Functional Reachability Systems.

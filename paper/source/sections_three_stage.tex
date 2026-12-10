@@ -86,14 +86,29 @@ The route never inspects the target. With 3,840 added parameters and a frozen ba
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{fig7_constraint_reverse_lookup.pdf}
-\caption{Historical exposure and effective constraint are different. (A) Fixed-distance transport preserves location without relevance. (B) Complete-prefix mixing sees every earlier state but mixes relation identity. (C) Constraint-addressed routing retrieves the successor of a matching prior input. (D) Median exhaustive-test BPB change against each parameter-matched local path. Only the constraint-addressed construction improves every registered seed.}
+\caption{Three ways of admitting history into a terminal paired path. (A) Fixed-distance transport concatenates current and offset states, repeating the shared path over dyadic offsets. (B) Projected prefix states enter fixed kernel accumulations. (C) A matching prior token addresses its successor state; unmatched routes are zero. Brackets denote concatenation. $P,H$ are trainable and $F$ is fixed. Counts retain each experiment's registered seed criterion. (D) Median exhaustive-test BPB change against each parameter-matched local path. Only the constraint-addressed construction passes in every seed.}
 \label{fig:reverse-lookup}
 \end{figure}
 
 \section{Data Determine the Function}
 \label{sec:data}
 
-\subsection{Functional Data Control}
+\subsection{Goal-Directed Functional Constraint Training}
+\label{sec:goal-training}
+
+Training begins with the function to be realized. We call the resulting procedure \emph{goal-directed functional constraint training}. Its specification identifies the inputs that must affect the output, the changes that must leave a readout invariant, the output degrees that should remain free, and the functions that must coexist. Data are then constructed as groups of jointly applicable relations. Optimization seeks a reachable function satisfying these groups; functional acceptance determines which requirements have actually been realized.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig9_goal_directed_training.pdf}
+\caption{Goal-directed functional constraint training. The specification determines which relations enter the active pool. Acceptance checks complete generated outputs against that specification. An unmet requirement returns to relation diagnosis and data construction; the architecture and optimizer remain explicit parts of the solving system.}
+\label{fig:goal-training}
+\end{figure}
+
+\paragraph{Relation-preserving data allocation.}
+The unit of construction is a relation group. A fixed-ratio partition can remove a condition needed to determine the intended output. In the companion algebraic task, a complete bridge determines an unseen product through $M(a,b)=M(a,x)M(y,b)M(y,x)^{-1}$ over the nonzero field; removing a required edge can remove that determination \citep{anonymous2026bridges}. Allocation must therefore follow the dependency structure of the goal. The engineered pool keeps the required groups intact, and acceptance checks whether the intended function is realized. When the goal includes unseen combinations, their exclusion and their acceptance conditions are part of that goal. The historical held-out experiments below retain their original protocols. The final query construction uses the complete specified pool, then probes the unchanged model on new expressions and combinations outside that pool.
+
+\subsection{Four Purpose-Dependent Control Operations}
 
 A field present in an input is not necessarily used. Let $z$ be a target variable, $n$ collect the remaining variables, $g(z)$ denote the controlled readout, and $y_{1:T}$ denote the complete required output sequence. Functional data control provides four operations. None is a monotone improvement. Each changes the surviving function family, and the intended readout determines whether that change is useful. For example, if $d$ and $f$ are nuisance values, the relations $abcd\mapsto e$ and $abcf\mapsto e$ specify the desired invariance $abc*\mapsto e$. If $d$ and $f$ are intended controls, the same relations leave a function that ignores them fully compatible with the data. The relation is useful in the first objective and underdetermining in the second.
 
@@ -105,7 +120,7 @@ First, \emph{variation control} fixes $n$ while changing $z$ and the required ou
 \end{aligned}
 \label{eq:functional-data}
 \end{equation}
-$\mathcal D_{\Delta}$ removes solutions that ignore $z$ when $z$ is intended to control the readout; $\mathcal D_{=}$ removes dependence on $n$ when $n$ is intended to be irrelevant.
+$\mathcal D_{\Delta}$ excludes solutions that ignore a required change in $z$; $\mathcal D_{=}$ enforces the prescribed invariance across the constructed values of $n$. The realized function can satisfy these relations on unsupplied inputs. Section~\ref{sec:cfq-repair} measures this extension through expression changes and new combinations of specified requirements.
 
 Third, \emph{sequential closure} applies both controls recursively to the output positions. At position $t$, the prefix $y_{<t}$ joins the conditioning state and the two controls specify the next output:
 \begin{equation}
@@ -127,8 +142,28 @@ Fourth, \emph{active-pool closure} trains every function that must coexist under
 \end{equation}
 Together, the four operations turn a dataset into a function specification: which changes must alter the output, which changes must leave it invariant, how the specification propagates through a sequence, and which functions must remain simultaneously selected. Sequential closure applies only to output positions whose function is intended to be specified; constraining surface degrees that should remain variable changes the task. Active-pool closure is appropriate when functions must coexist, whereas removing an old pool is the corresponding intervention when replacement is intended. The operations therefore do not prescribe maximal constraint. They assign, remove, propagate, and retain functional dependence according to the target readout. Factorial closure repeats the first two controls across all registered variables; active-pool closure keeps the resulting old and new constraints present together.
 
+\Needspace{9\baselineskip}
 \paragraph{Functional constraint compilation.}
-The engineering procedure starts from the registered readout rather than from a corpus size. It (i) writes the required dependency map, (ii) closes target variation and nuisance invariance with counterfactual rows, (iii) equalizes the supervised mass and interface difficulty of the controlled fields, (iv) propagates control only through output positions whose function is registered, (v) keeps functions that must coexist in the same optimizer update, and (vi) scores the exact registered readout. This procedure can leave surface form unconstrained while fixing the requested semantic fields. It can also deliberately remove that freedom when a fixed output is the target.
+The compiler starts from a dependency map and enumerates the values to be distinguished or identified. It builds variation, invariance, and condition-removal groups; checks their labels for agreement; balances supervised mass across controlled fields; and schedules the required groups jointly. Supervision propagates only through the output positions specified by the goal. A fixed query may constrain every output token; a story may constrain its requested fields while leaving wording free. Acceptance then locates the missing relation in an actual output, and the next construction adds or revises the corresponding group.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Compiling one semantic requirement into relational controls. Each row acts on the gender readout; other requested fields retain their own controls. All rows enter one active pool.}
+\label{tab:functional-controls}
+\begin{tabular}{p{.17\linewidth}p{.38\linewidth}p{.37\linewidth}}
+\toprule
+Control & Input intervention & Required output relation \\
+\midrule
+Variation & Male $\leftrightarrow$ female; other fields fixed & Change the gender clause and preserve the other clauses. \\
+Invariance & Change occupation, entity, or verb; gender fixed & Preserve gender while updating the changed relation. \\
+Removal & Remove the gender requirement & Remove its clause; preserve the remaining requirements. \\
+Scope & Move an attribute from subject to parent & Attach its clause to the specified variable. \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
 \centering
@@ -173,7 +208,7 @@ Balanced opening & $124/128$ & 15 & 35.2\% & 2.644 \\
 \end{tabular}
 \end{table}
 
-The architecture can realize both outcomes. The dataset selects whether surface form is fixed, underdetermined, or left free around an exact semantic readout. Functional constraint compilation is therefore a model-design operation at the data interface: it specifies required dependence without spending constraints on variation that the task intends to preserve.
+The architecture can realize both outcomes, including the 15 opening forms under the balanced specification. The dataset selects whether surface form is fixed, underdetermined, or left free around an exact semantic readout. Functional constraint compilation is therefore a model-design operation at the data interface: it specifies required dependence without spending constraints on variation that the task intends to preserve.
 
 \subsection{Prior State Accelerates Selection; the Active Pool Controls Residence}
 
@@ -220,6 +255,47 @@ Joint pool & .8789 & .4536 & .4092 & .6149 & 2.8165 & 3.0962 \\
 \end{table}
 
 Initialization can make a compatible solution easier to find. It does not reserve that solution after the constraints defining it leave the pool. In both systems, residence follows the jointly active constraints.
+
+\subsection{Functional Acceptance and Targeted Relation Repair}
+\label{sec:cfq-repair}
+
+The final construction starts from a concrete unmet requirement. A CFQ question asks for a \emph{male Chinese cinematographer who edited and produced M1}. The source model produces the occupation, nationality, editing, and production clauses but omits gender. A female version has the same omission; the version without a gender requirement is correct. The missing dependency is therefore directly visible in the generated query.
+
+We compile a finite functional domain using the question vocabulary and SPARQL schema of Compositional Freebase Questions (CFQ; \citealp{keysers2020cfq}). An attribute group crosses three gender states (absent, male, female), four nationality states (absent, Chinese, French, Italian), and four verb expressions ($A$, $B$, $A$ and $B$, $B$ and $A$). Each 48-row group requires attribute changes to alter their own clauses and other changes to preserve them. Further complete groups control subject--parent scope, named entities, standalone attributes, and relation direction. Deduplication leaves 7,316 specified question--query pairs. Table~\ref{tab:functional-controls} gives the elementary construction.
+
+The 2,043,832-parameter causal PFH system, its 184-symbol vocabulary, and its input/output interface are unchanged. We copy the existing model and AdamW state and continue on the compiled pool. Every update includes complete attribute and scope groups, an auxiliary relation group, and background examples from the prior pool. Semantic clauses, query heads, and closing structure receive equal total supervised mass within each row. The intervention combines relation construction, joint exposure, and supervision allocation.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\caption{Functional repair and generalization at one selected state. One seed, one unchanged 2,043,832-parameter model; selection at continuation update 1,500. The upper rows are supplied requirements. The lower rows are new questions absent from both preceding constraint pools, evaluated without further training. Counts require exact complete output strings. A dash denotes an unmeasured baseline.}
+\label{tab:cfq-repair}
+\begin{tabular}{lrr}
+\toprule
+Functional domain & Before continuation & Selected state \\
+\midrule
+\multicolumn{3}{l}{\emph{Supplied requirements}} \\
+Fixed acceptance panel & $299/920$ & $920/920$ \\
+Complete constructed domain & --- & $7,316/7,316$ \\
+\midrule
+\multicolumn{3}{l}{\emph{New questions, unchanged checkpoint}} \\
+Attribute-order variation & --- & $256/256$ \\
+Action combinations & --- & $252/256$ \\
+Entity rebinding & --- & $42/256$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Free generation reaches $913/920$ exact complete queries at update 500 and $920/920$ at 1,500, approximately 75.0 seconds on an RTX 4060 Ti, including periodic acceptance. The selected state then produces all 7,316 queries exactly (Table~\ref{tab:cfq-repair}). The male, female, and absent-gender cases all become correct. Every attribute, scope, entity, omission, and direction group is simultaneously satisfied. Inference uses the model's generated query without a rule-based repair stage.
+
+The experiment realizes a declared function by constructing its data relations. Acceptance participates in checkpoint selection and relation repair; the endpoint is exhaustive satisfaction of this finite specification. The 6,000-update terminal state gives $919/920$ on the panel. Both states and every recorded output remain in the archive; Appendix~\ref{app:cfq} gives the complete construction and continuation ledger.
+
+\paragraph{Generalization of the realized function.}
+We keep the selected state fixed and construct three new-question panels (Table~\ref{tab:cfq-repair}). Swapping attribute order, such as \emph{male Chinese} to \emph{Chinese male}, leaves the required query unchanged. Combining supplied actions into new questions requires both clauses to coexist. Both extensions succeed on nearly all probed inputs. Entity rebinding is different: replacing a familiar question's movie identifier by M4--M9 frequently produces the wrong identifier. The same model therefore realizes expression invariance and new action combinations while retaining an entity-binding gap. All 705 supplied source questions used to construct the probes remain exact; the 768 new questions have zero overlap with either preceding constraint pool. The extension concerns specific input--output relations.
+
+\paragraph{Constraint construction at scale.}
+The main cost is specifying a sufficiently covering and compatible pool. As the number of controlled variables and interacting functions grows, exhaustive products can become large, local requirements can conflict, and an omitted dependency can leave unwanted solutions admissible. Conversely, constraining an unspecified output degree can remove useful variation. Construction must therefore preserve the distinctions needed by the goal and the freedom the goal permits. Functional acceptance guides this work by identifying a concrete unsatisfied relation rather than prescribing indiscriminate increases in corpus size.
 
 \section{Optimization Finds and Stabilizes the Function}
 \label{sec:optimization}
