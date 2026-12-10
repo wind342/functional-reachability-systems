@@ -14,4 +14,4 @@ check it against `RELEASE_SHA256SUMS.txt`.
 
 ## CFQ supplement
 
-[Current paper and supplementary evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r6-supplement). Extract the supplement and run `python verify_supplement.py`; `python reproduce_probe.py` repeats inference on CUDA. Base archives are unchanged.
+[Current paper and supplementary evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r7-supplement). Extract the supplement and run `python verify_supplement.py`; `python reproduce_probe.py` repeats inference on CUDA. Base archives are unchanged.

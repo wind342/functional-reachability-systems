@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_PDF_SHA256 = "7e2f28542d2c20d76ec778bbdfc1658615ab2c6e1844e003c55b94030e0f7f45"
+EXPECTED_PDF_SHA256 = "565cbe9575a1e7bc9d3e6d510af78b3091afb436842e7bfdd233b14dd0352bf4"
 EXPECTED_FULL_SHA256 = "285d0d628e6d93aa5e02e9a59ad44d48b304abd3b34ce3b959d2d9333d2b7589"
 EXPECTED_PARTS = {
     "TMLR_Functional_Reachability_Systems_Full_Evidence.zip.part01": "4c178b1f9aade64aa6e89b55e94e05411212480f8bb3dee71321cbf65d455fa5",

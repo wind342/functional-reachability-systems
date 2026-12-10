@@ -174,6 +174,32 @@ Scope & Move an attribute from subject to parent & Attach its clause to the spec
 
 The first intervention added a trainable instruction-region tag to a 2,117,824-parameter story model. Compatible and shuffled pools both moved the tag from zero, yet both finished with $0/5$ complete required-word prompts. The input was available and produced a continuous response, but the dense response prefix still predicted the target without using it. The next pool paired the same context with several instruction-selected words. At 600 updates, median instruction-switch success rose from 1.30\% in the redundant pool to 99.48\% in the counterfactual pool. Continuing the same three models to 3,000 updates produced 384/384 correct instruction switches in every seed and median ordinary held-out accuracy of 98.05\%. No additional coordinate was required. The decisive change was the relation in the data.
 
+\subsection{Generalization as Extension of Specified Relations}
+\label{sec:generalization-relations}
+
+Generalization concerns how the realized function extends to unsupplied inputs. The required extension follows the functional goal: an irrelevant change should preserve the readout, a changed condition should alter its corresponding output, and a new combination should satisfy its constituent requirements together. The four control operations specify these relations in the active pool. Probes at a fixed checkpoint measure where they continue to hold outside it (Table~\ref{tab:generalization-relations}). Expression changes are one instance of invariance; entity rebinding requires a corresponding output change.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Desired extensions and their functional controls. CFQ counts use the unchanged selected state and exact complete outputs on new questions (Section~\ref{sec:cfq-repair}). The algebraic row refers to the companion studies.}
+\label{tab:generalization-relations}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}}
+\toprule
+Required extension & Data control & Evidence \\
+\midrule
+Preserve the output under an irrelevant change & Vary the nuisance factor while holding the required readout fixed. & New attribute orders: $256/256$. \\
+Change the output with its controlling input & Vary the target field; preserve it across changes to other fields. & New entity bindings: $42/256$. \\
+Satisfy a new combination of requirements & Jointly apply constituent controls and propagate them through the required output. & New action combinations: $252/256$. \\
+Determine an unseen target through indirect relations & Keep compatible relation groups complete and jointly active. & Algebraic bridges and constraint pools \citep{anonymous2026bridges,anonymous2026constraints}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The direction of control is purpose-dependent. Ignoring an input difference realizes the goal when that difference is irrelevant and violates it when the difference specifies the answer. The CFQ probes separate these outcomes in one realized function: expression invariance and action composition extend to nearly all queried inputs, while entity rebinding remains incomplete. Generalization is therefore evaluated by the input--output relation being extended.
+
 \subsection{From Anchors to Factorial Closure}
 
 The natural-story task requires a generated continuation to contain one requested word, character, and place. The 64-query panel crosses 64 words with held-out character--place combinations. Increasing the story pool alone raises required-word hits from 13 to 53, yet complete joint success reaches only $3/64$. Assigning word, character, and place separate output anchors raises joint success to $21/64$. Difficulty weights of 2/4/8 produce $23/64$. Repeating every textual variable four times falls to $12/64$. More tokens do not reproduce the effect of a constraint that changes the required function.
