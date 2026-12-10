@@ -1,0 +1,78 @@
+{
+  "schema": "functional-reachability-systems-release-validation-v1",
+  "status": "PASS",
+  "paper": {
+    "pages": 16,
+    "bytes": 621236,
+    "sha256": "ab11f001e3e94385a82f5761362d1a37e243e7a7028a09daa610257da8bd59b2"
+  },
+  "reviewer_package": {
+    "files_verified": 1058,
+    "bytes": 17822646,
+    "sha256": "e40ae492a47875207531deab9dc074a8b5e5d70afed164782b44652d1a967a0c",
+    "zip_crc": "PASS",
+    "verify_output": "PASS: 1058 files verified; all manuscript anchors recomputed",
+    "validation": {
+      "schema": "functional-reachability-systems-package-validation-v1",
+      "package_type": "REVIEWER",
+      "status": "PASS",
+      "paper": {
+        "pages": 16,
+        "sha256": "ab11f001e3e94385a82f5761362d1a37e243e7a7028a09daa610257da8bd59b2",
+        "rendered_pages": 16
+      },
+      "manuscript_anchor_validation": {
+        "status": "PASS",
+        "figures_present": 8,
+        "manuscript_anchors_checked": 49,
+        "source_json_files_hashed": 28
+      },
+      "critical_checkpoint_safe_loads": 4,
+      "state_artifacts_indexed": 484,
+      "state_artifacts_included": 4,
+      "path_normalization": {
+        "affected_text_files": 88,
+        "replacement_occurrences": 110
+      },
+      "machine_local_path_scan": "PASS",
+      "non_template_email_scan": "PASS",
+      "output_roots": 35,
+      "experiment_source_roots": 35
+    }
+  },
+  "full_evidence": {
+    "files_verified": 1881,
+    "bytes": 5974824623,
+    "sha256": "285d0d628e6d93aa5e02e9a59ad44d48b304abd3b34ce3b959d2d9333d2b7589",
+    "zip_crc": "PASS",
+    "verify_output": "PASS: 1881 files verified; all manuscript anchors recomputed",
+    "validation": {
+      "schema": "functional-reachability-systems-package-validation-v1",
+      "package_type": "FULL",
+      "status": "PASS",
+      "paper": {
+        "pages": 16,
+        "sha256": "ab11f001e3e94385a82f5761362d1a37e243e7a7028a09daa610257da8bd59b2",
+        "rendered_pages": 16
+      },
+      "manuscript_anchor_validation": {
+        "status": "PASS",
+        "figures_present": 8,
+        "manuscript_anchors_checked": 49,
+        "source_json_files_hashed": 28
+      },
+      "critical_checkpoint_safe_loads": 4,
+      "state_artifacts_indexed": 484,
+      "state_artifacts_included": 484,
+      "path_normalization": {
+        "affected_text_files": 89,
+        "replacement_occurrences": 112
+      },
+      "machine_local_path_scan": "PASS",
+      "non_template_email_scan": "PASS",
+      "output_roots": 35,
+      "experiment_source_roots": 35
+    }
+  },
+  "state_artifacts_indexed": 484
+}

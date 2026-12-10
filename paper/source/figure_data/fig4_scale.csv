@@ -1,0 +1,4 @@
+system,trainable_parameters,distinct_constraints,training_seconds,best_bpb,top1_at_best_bpb,initialization
+Full-state P-F-H,1446144,5000000,945.0043691,3.3576829633,0.3420410156,continued from archived from-scratch state
+Dense Transformer,113836288,48000,1308.9305745,3.8978711594,0.2675781250,random from scratch
+Sparse 1B,1019959552,12000,1361.4471298,3.9702980161,0.2480468750,random from scratch

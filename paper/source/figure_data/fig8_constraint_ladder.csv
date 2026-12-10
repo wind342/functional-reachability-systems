@@ -1,0 +1,8 @@
+stage,joint_successes_of_64,source
+Scale only,3,output/reach_tinystories_constraint_scaling_v23/formal_seed_101/RESULT.json
+Separate anchors,21,output/reach_tinystories_equalized_constraints_v24/formal_seed_101/RESULT.json
+Nonlinear weights,23,output/reach_tinystories_difficulty_weighted_constraints_v25/formal_seed_101/RESULT.json
+Text repetition,12,output/reach_tinystories_balanced_constraint_density_v26/formal_seed_101/RESULT.json
+Minimal bridges,30,output/reach_tinystories_minimal_function_bridges_v27/formal_seed_101/RESULT.json
+"Factorial, compact",31,output/reach_tinystories_matched_width_v33/compact_w56/seed_101/RESULT.json
+"Factorial, wide",64,output/reach_tinystories_matched_width_v33/wide_w192/seed_101/RESULT.json

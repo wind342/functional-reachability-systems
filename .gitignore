@@ -1,0 +1,9 @@
+artifacts/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+paper/source/main.pdf
+__pycache__/
+*.pyc

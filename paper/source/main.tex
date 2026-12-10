@@ -1,0 +1,565 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+
+\title{\raggedright Functional Reachability Systems: Architecture Supplies the Family, Data Determine the Function\thanks{AI assistance disclosure: We used OpenAI Codex throughout the research workflow. The authors developed the functional-reachability formulation and directed the architecture, interventions, criteria, and interpretation. Codex implemented and executed the registered experiments, verified archived checkpoints and numerical evidence, generated figures from run-level outputs, and assisted with manuscript preparation. We checked these outputs against frozen protocols, source code, checkpoints, complete validation streams, and independent replay scripts, and take full responsibility for the claims, results, code, and conclusions.}}
+\author{\name Anonymous authors}
+\def\month{12}
+\def\year{2026}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Learning has three distinct objects: the functions an architecture can reach, the functions left compatible with its data, and the trajectory produced by optimization. We study them in \emph{Functional Reachability Systems} (FRS), which repeat complete paired transformations $x_{i+1}=x_i+H_i(F_i(P_i(x_i)))$ around fixed zero-parameter nonlinear separators. With data, initialization, optimizer, and 6,989 trainable parameters matched, an elementwise FRS crosses and stably retains every margin of a 2,197-target modular function in $10/10$ seeds; two residual organizations do so in $0/20$. Reach1, Reach1.5, and Reach2 then preserve progressively more target-relevant information while increasing constraint throughput: Reach2 processes 310.8 million next-token constraints from random initialization in 21.41 minutes, and a 3,840-parameter constraint-addressed path improves median exhaustive test BPB from 1.7282 to 1.6868 in $3/3$ seeds. Architecture alone does not select the function. We therefore introduce a four-operation functional data-control program: vary the target while holding other variables fixed, vary other variables while preserving the target, propagate both controls through output positions, and keep all functions that must coexist in one active pool. An instruction tag yields $0/5$ required-word capabilities when the response prefix makes the instruction dispensable. Pairing the same context with counterfactual instruction-selected targets gives 100\% switch success in every seed and 98.05\% median held-out accuracy. A natural-story ladder separates data volume, functional specification, and unspecified surface freedom. Scale alone gives $3/64$ complete readouts, mechanical repetition gives $12/64$, and a full factorial pool gives $64/64$. Under matched stochastic decoding, that fixed-story solution uses one normalized opening form in $64/64$ outputs. Holding the 2.117M-parameter architecture and language-state initialization fixed, a readout-scoped balanced pool instead gives $128/128$ place control, $124/128$ joint opening control, and 15 opening forms. Finally, uninterrupted acquisition reaches functions suppressed by an early rollback rule, whereas smaller steps improve residence after confirmed crossing. Architecture supplies the family, data determine the surviving function, and optimization finds and stabilizes it.
+\end{abstract}
+
+\section{Learning as Reach, Constraint, and Search}
+\label{sec:introduction}
+
+For architecture $\mathcal A$ with trainable state $\lambda$, define its reachable family
+\begin{equation}
+\mathcal R(\mathcal A)=\{Y_\lambda:\lambda\in\Lambda_\mathcal A\}.
+\label{eq:reachable}
+\end{equation}
+For target $q$ with correct answer $y_q$, let
+\begin{equation}
+m_q(Y)=Y^{y_q}(q)-\max_{k\ne y_q}Y^k(q),
+\qquad C_q(Y)=\mathbf 1\{m_q(Y)>0\},
+\label{eq:capability}
+\end{equation}
+and define the full-capability region
+\begin{equation}
+\mathcal K_Q=\{Y:\min_{q\in Q}m_q(Y)>0\}.
+\label{eq:region}
+\end{equation}
+The target function is reachable when $\mathcal R(\mathcal A)\cap\mathcal K_Q$ is nonempty. A training trajectory demonstrates operational reach when it enters that intersection. Parameter count and compute describe an implementation of this family; they do not define capability by themselves.
+
+\paragraph{Scientific objective.}
+We study machine-learning systems in a functional coordinate: architecture specifies the reachable function family, data determine the surviving function, and optimization produces and stabilizes the realized trajectory. The purpose is to reorganize machine-learning system design around these three experimentally separable objects. Every empirical claim is evaluated by a matched intervention that changes one object while holding the others fixed.
+
+This coordinate follows the Training--Learning--Inference account of capability as a boundary decision on a continuous functional readout \citep{anonymous2027tli}. The companion data studies identify how coherent bridges and jointly active compatible constraints determine unseen functional solutions \citep{anonymous2026bridges,anonymous2026constraints}. The companion path studies show that parameter proximity is not functional proximity and that a complete pre/post composition reaches functions absent from either side and from their additive counterfactual \citep{anonymous2026lowrank,anonymous2026paths}. We make that complete composition the repeating architectural object.
+
+A Functional Reachability System contains a shared state and a sequence of complete paired transformations,
+\begin{equation}
+x_{i+1}=x_i+H_i\!\left(F_i\!\left(P_i(x_i)\right)\right),
+\qquad Y(x)=R(x_K).
+\label{eq:frs}
+\end{equation}
+$P_i$ names the trainable transformation before $F_i$; $H_i$ names the trainable transformation after it. These names mark position, not separate functional ownership. $P_i$, $F_i$, and $H_i$ do not contain capabilities. The scientific object is the complete composition $H_i\circ F_i\circ P_i$ and its effect inside the final system $Y$.
+
+The fixed operation $F_i$ is not a frozen model. It has no trainable parameter, receives no target identity, and stores no learned result. Its role is narrower: it places a fixed nonlinear separation between successive complete paired transformations. If $F_i$ is identity, the present low-rank system remains inside an insufficient composition family. If $F_i$ is a fixed elementwise nonlinearity, repeated pairs can enter the complete target region. Dense fixed computation is unnecessary.
+
+Data act on the reachable family. For training constraints $D$, let
+\begin{equation}
+\mathcal R(\mathcal A;D)=\{Y\in\mathcal R(\mathcal A):\mathcal L_D(Y)=0\}.
+\label{eq:data}
+\end{equation}
+Data determine target $q$ when
+\begin{equation}
+\{\arg\max_kY^k(q):Y\in\mathcal R(\mathcal A;D)\}=\{y_q\}.
+\label{eq:unique}
+\end{equation}
+Architecture supplies possible complete functions. Data remove functions incompatible with their joint constraints. Functional determination is therefore target-specific: many parameter states and internal implementations may remain, while every surviving complete function gives the same answer at $q$. This division is information-theoretic. For source state $S$, target $Y$, and deterministic interface $Z=T(S)$, the data-processing inequality gives
+\begin{equation}
+I(Z;Y)\le I(S;Y).
+\label{eq:dpi}
+\end{equation}
+An interface cannot reconstruct target-relevant distinctions that it erases before training can use them \citep{shannon1948,cover2006}. More context is likewise not more effective information by itself: a historical state constrains the current output only when its relation reduces the remaining output uncertainty. Optimization then produces a trajectory through the surviving family and determines whether that trajectory enters and remains inside $\mathcal K_Q$.
+
+Functional reach is useful only when it is executable. Execution cost determines how many constraints can act on the system within a fixed budget, and therefore how much of the reachable family data can eliminate. FRS expands reach by repeating complete paired transformations around minimal fixed operations. It does not enlarge the fixed computation: $F_i$ remains a zero-parameter separator, while trainable freedom is concentrated in the complete path that acts before and after it. Low execution cost and high functional reach are thus one architectural objective rather than separate compression and accuracy objectives.
+
+The paper follows the three objects directly. Section~\ref{sec:architecture} asks which functions the architecture makes reachable and develops the system chronologically from the exact paired cell through Reach1, Reach1.5, and Reach2. Section~\ref{sec:data} asks how data make an input necessary, eliminate shortcut functions, close a factorial constraint family, and control capability residence. Section~\ref{sec:optimization} separates acquisition from residence. Within each section, successful and failed interventions appear in experimental order; a failure is retained only when it removes a competing explanation for the next result.
+
+\input{sections_three_stage}
+
+\iffalse
+\section{A Pure Paired Architecture}
+\label{sec:architecture}
+
+\subsection{Complete Paired Cells}
+
+For the exact-function system, the two trainable transformations are low-rank maps
+\begin{equation}
+P_i(x)=x+B_i^PA_i^Px,
+\qquad H_i(u)=B_i^HA_i^Hu,
+\label{eq:ph}
+\end{equation}
+with local rank $r_i$. The fixed operation contains two elementwise separators,
+\begin{equation}
+F_i=\phi_{2i+1}\circ\phi_{2i},
+\qquad
+\phi_j(u)=\operatorname{LN}\!\left(u+1.25\tanh(d_j\odot u+b_j)\right),
+\label{eq:separator}
+\end{equation}
+where $d_j\in\{-1,+1\}^d$ and $b_j$ are sampled once and never trained. There is no trainable or fixed cross-coordinate matrix inside $F_i$.
+
+The pair is indivisible in the functional analysis. In the four-corner intervention of the companion path study, jointly trained $P,H$ produce an interaction response
+\begin{equation}
+I_q=Y_{11,q}-Y_{10,q}-Y_{01,q}+Y_{00,q}
+\label{eq:interaction}
+\end{equation}
+that moves targets across boundaries not reached by either one-sided system or their additive counterfactual \citep{anonymous2026paths}. Repeating complete cells therefore does not repeat an input module and an output module. It repeats a complete non-additive transformation on the state produced by all preceding cells.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig1_architecture_reachability.pdf}
+\caption{A Functional Reachability System repeats complete paired transformations. (A) $P$ and $H$ mark the trainable transformations before and after a fixed zero-parameter nonlinear separator; capability belongs only to the final readout. (B) With initialization, trainable parameters, fixed calls, data, and optimization matched, three serial cells finish above one large cell in all three seeds. (C) With dense fixed $F$, the three-cell FRS enters the all-positive region in $9/10$ seeds; equal-state residual organizations enter it in $0/10$. The elementwise fixed-$F$ result is reported separately in Figure~\ref{fig:minimal}A. Points are seeds, black bars are medians, and the dashed line is the capability boundary.}
+\label{fig:architecture}
+\end{figure}
+
+Cell count controls how often a complete paired transformation acts on an evolved shared state. Local rank controls the trainable variation inside each complete pair. Holding total rank fixed therefore separates repeated paired action from the number of trainable values.
+
+\subsection{Full-State Sequence System}
+
+The language system applies the same cell without attention or a token/channel decomposition. A context of $T=256$ bytes is embedded at width 16, combined with a fixed positional buffer, and flattened into one state $x_0\in\mathbb R^{4096}$. Three rank-8 complete cells update that state through Equations~\ref{eq:frs}--\ref{eq:separator}; a linear readout produces 256 next-byte scores. The system contains 1,446,144 trainable parameters.
+
+No attention map, QKVO projection, rotary transform, Softmax, trainable dense internal feed-forward matrix, or token-routing rule appears in the model. The input context and output byte remain ordinary interfaces. All internal trainable computation is organized as three complete $P$--$F$--$H$ transformations on one shared state.
+
+We call the registered 100-million-constraint state of this first-generation system \emph{Reach1}.
+
+\section{Experimental Program}
+\label{sec:experiments}
+
+\subsection{Exact Capability and Architectural Interventions}
+
+The exact target family is
+\begin{equation}
+Q_v=\{(a,b,c):a,b,c\in\mathbb Z_{13}\},
+\qquad y(a,b,c)=ab+c\pmod{13},
+\qquad |Q_v|=2{,}197.
+\label{eq:vector-task}
+\end{equation}
+Every system receives the same 64-dimensional input state and trainable 13-way readout. Full capability requires all 2,197 margins to be positive. The interventions compare one large pair with repeated pairs; fix total PH rank 24 while varying cell count; fix three cells while varying local rank; compare three-cell FRS with equal-parameter residual organizations; replace dense fixed operations by signed permutations, elementwise nonlinearities, or identity; and branch exact crossing states into three continuation learning rates.
+
+The matched comparison uses 6,989 trainable parameters. FRS and the six-block residual control both require 111,880 trainable-state bytes; the three-block residual control requires 111,856. Adam uses learning rate $3\times10^{-3}$ for acquisition and $3\times10^{-4}$ for registered residence. Stable capability requires 20 consecutive all-positive evaluations. Ten seeds adjudicate the architecture and fixed-operation comparisons.
+
+\subsection{Long-Context Constraint Exposure}
+
+The language task uses 28.6 MB of AG News UTF-8 bytes. Each constraint maps 256 preceding bytes to byte 257. Validation contains 4,096 fixed windows. The 1.446M FRS begins from random initialization, follows the registered acquisition and residence sequence, and then receives one million and five million additional distinct starts drawn without replacement from a deterministic permutation of the corpus. Held-out BPB and next-byte top-1 capability are evaluated throughout.
+
+The stress continuation begins from the safely loaded five-million-constraint state and changes no parameter, cell, rank, readout, optimizer family, or context length. A frozen 541,625,605-byte WikiText-103 artifact supplies 100 million distinct 257-byte windows through a coprime traversal. Frozen WikiText and AG News validation windows are evaluated every million accepted constraints. Two consecutive WikiText BPB values greater than the best value plus 0.002 restore the complete best model, optimizer, and random state and halve the learning rate. The original two-brake limit was removed by a recorded amendment at 30 million accepted constraints. A missing reset in the consecutive-trigger implementation was detected near 90 million, repaired, and replayed from the 90-million checkpoint. One earlier restore remains a disclosed nonconforming trigger; the trajectory is therefore an amended, checkpoint-preserving stress test rather than a fully preregistered run.
+
+The constraint-pool intervention begins from two byte-identical copies of the registered 100-million state. Both copies receive the same five million E2E restaurant-record constraints in the same order under a fresh AdamW optimizer at $7.5\times10^{-5}$. The first receives 32 E2E windows per update and no old-domain replay. The second receives the same 32 E2E windows plus eight distinct WikiText and eight distinct AG News windows, yielding 1.25 million replay constraints from each old pool. The joint-pool run therefore matches source state, new-domain exposure, update count, and E2E order, but executes additional old constraints. Frozen E2E, WikiText, and AG News readouts are evaluated every 500,000 accepted E2E constraints.
+
+\subsection{From Reach1 to Reach2}
+
+The upgrade begins with an information failure. A 4,096-byte parallel-prefix system compresses each 256-byte block through a rank-16 summary and exposes only sixteen next-byte targets per window. It is fast and uses long context, yet the summary is formed before the data can determine which byte distinctions constrain each target. After 20 million constraints, its held-out BPB is 3.0613. An information-preserving replacement retains one state and one next-byte target at every position, propagates causal PH responses over twelve dyadic distances, and removes the premature summary. We call this system \emph{Reach1.5}.
+
+Writing $h_t^{(0)}=E(x_t)$ and $d_\ell=2^\ell$, its causal cell at level $\ell$ is
+\begin{equation}
+p_t^{(\ell)}=W^P_\ell [h_t^{(\ell)};h_{t-d_\ell}^{(\ell)}]\in\mathbb R^w,
+\qquad
+h_t^{(\ell+1)}=h_t^{(\ell)}+W^H_\ell F_\ell\!\left(p_t^{(\ell)}\right),
+\quad t\ge d_\ell,
+\label{eq:causal-ph}
+\end{equation}
+with $h_t^{(\ell+1)}=h_t^{(\ell)}$ for $t<d_\ell$. Here $W^P_\ell\in\mathbb R^{w\times 2w}$, $W^H_\ell\in\mathbb R^{w\times w}$, $w=96$, $\ell=0,\ldots,11$, and $F_\ell$ is the two-separator fixed elementwise map of Equation~\ref{eq:separator}. All positions update in parallel within one level before the next dyadic distance acts. Reach1.5 uses a byte embedding and untied readout; Reach2 uses the same recurrence with a token embedding and tied readout.
+
+With 381,184 rather than 824,064 parameters, Reach1.5's first run selects 2.3625 BPB after 18,432,000 constraints and completes 20 million in 88.90 seconds. The unchanged system then crosses Reach1's 100-million endpoint by 26,624,000 constraints (2.3079 versus 2.3453) and selects 2.1381 BPB at 92,160,000 without a residence brake. Preserving target-relevant distinctions dominates early compression; later architecture cannot recover distinctions erased before training can use them.
+
+Reach2 is the direct architectural upgrade of Reach1.5 under that result. It keeps complete paired computation but replaces the byte interface with a reversible 4,096-token BPE vocabulary, width 96, and twelve complete causal PH cells at fixed distances $1,2,\ldots,2{,}048$. Input and output token weights are tied. A 4,096-token context therefore exposes substantially more source text per update than the byte interface. From random initialization, the 729,088-parameter base receives exactly 310,795,068 next-token constraints, two complete corpus exposures, in 21.41 minutes.
+
+The second upgrade is constraint-addressed reverse lookup. Two completed interventions first test whether access to more history is sufficient. A 4,608-parameter dyadic PH path transports separated states over fixed distances $1,2,\ldots,2{,}048$. A 6,144-parameter cumulative PH path forms positive-kernel statistics over the complete causal prefix. Each intervention begins with zero insertion drift, trains on 10,240,000 targets in three seeds, and is compared with its own parameter-matched local path. The dyadic path preserves location but has no predicate for relevance; the cumulative path sees every earlier state but mixes the relations that distinguish relevant from irrelevant history. Both expose past state. Neither implements the missing operation: current condition $\rightarrow$ relation $\rightarrow$ historical input $\rightarrow$ readout.
+
+The final system appends one rank-8 paired path to the frozen base. The current token supplies an address. At position $t$, let $s<t-1$ be the most recent position with token $x_s=x_t$. The route uses that relation to retrieve $r_t=h_{s+1}$ when such an $s$ exists and zero otherwise. The terminal update is
+\begin{equation}
+\tilde h_t=h_t+H_{\rho}\!\left(F_{\rho}\!\left(P_{\rho}([h_t;r_t])\right)\right),
+\label{eq:reach2}
+\end{equation}
+followed by the tied token readout. The route is strictly causal and never inspects the target. A parameter-matched local control sets $r_t=0$. Both paths contain 3,840 trainable parameters, begin with zero output, and therefore preserve every base logit exactly at insertion. Three seeds receive 5,001,216 matched training targets per arm. We call the frozen base together with this constraint-addressed path \emph{Reach2}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig6_reach_evolution.pdf}
+\caption{The Reach sequence changes the information made available to complete paired computation. (A) Reach1 flattens one 256-byte window into a shared state and produces one next-byte readout. (B) Reach1.5 retains a state and target at every byte position and propagates causal PH responses across twelve dyadic distances. (C) Reach2 uses a reversible token interface, twelve causal PH paths, and a terminal paired path. The current condition addresses a prior matching input, retrieves its successor state, and supplies that state to the terminal PH transformation. The route is strictly causal and never reads the target.}
+\label{fig:reach-evolution}
+\end{figure}
+
+Two random-from-scratch controls use the same corpus, context, byte vocabulary, validation windows, GPU, and numerical precision. The dense control has width 768, 16 pre-LN blocks, 12 heads, dense QKVO, a four-times-width feed-forward block, and 113,836,288 trainable parameters. The sparse control has 1,019,959,552 total trainable parameters, approximately 85M active parameters per token, ten conventional blocks, and two top-1 mixture-of-experts blocks. Neither control loads pretrained tensors.
+
+The intervention fixes one RTX 4060 Ti and approximately fixes execution time. Constraint exposure is therefore a measured consequence of the architecture. The dense control processes 48,000 distinct constraints in 1,309 seconds; the sparse control processes 12,000 in 1,361 seconds. The FRS five-million-constraint continuation requires 945 seconds; its archived source construction requires an additional 252 seconds. Appendix~\ref{app:config} records the complete accounting.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Repeated Complete Pairs Enter the Exact Function}
+
+The equal-budget prototype first separates topology. One large PH pair never reaches the all-margin region; reorganizing the same trainable state into three serial pairs moves all seeds toward it and produces a complete crossing (Figure~\ref{fig:architecture}B). The same trainable state therefore reaches a different function family when arranged as repeated complete pairs.
+
+With total rank fixed, full entry peaks at three complete cells; further splitting reduces the rank available inside each pair (Figure~\ref{fig:structure}A). With cell count fixed, stable entry appears only after the local pair reaches sufficient rank (Figure~\ref{fig:structure}B). Reach therefore has both a repetition density and a local-rank threshold.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig2_density_rank_stability.pdf}
+\caption{Reachability has a density, a local-rank threshold, and a separate residence condition. (A) With total rank 24 and 6,989 trainable parameters fixed, all-margin entry peaks at three complete paired cells. (B) With three cells fixed, entry appears only when sufficient rank remains inside each pair. (C) Every point begins from the same exact first-crossing system and Adam state. Continuing at the acquisition rate loses the region in all five seeds; either lower rate retains it in all five. Points are seeds and black bars are medians.}
+\label{fig:structure}
+\end{figure}
+
+The ten-seed comparison gives the direct architecture result: paired systems cross and retain the complete region, while both matched residual organizations remain outside it (Figure~\ref{fig:architecture}C). The fixed-operation ablation then shows that an elementwise nonlinearity is sufficient and faster than dense fixed computation; identity fails (Figure~\ref{fig:minimal}A). $F$ must separate successive complete pairs nonlinearly, but it need not contain dense computation.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig3_minimal_separator_and_cost.pdf}
+\caption{Dense fixed computation is unnecessary. (A) Stable full capability across ten seeds. All systems contain three rank-8 complete paired cells and 6,989 trainable parameters. (B) Isolated updates to first complete capability in three seeds. Crosses at 10,000 mark residual runs that exhaust the budget without entering the region. (C) Measured board energy through capability for successful FRS runs and through the exhausted budget for the residual control. Black bars are medians.}
+\label{fig:minimal}
+\end{figure}
+
+In isolated execution, the elementwise FRS reaches complete capability with the fewest updates, lowest wall time, and lowest measured energy. Dense-operation FRS reaches the same region later; the residual control exhausts its budget without crossing (Figure~\ref{fig:minimal}B--C).
+
+Acquisition and residence are distinct. Starting from the same exact crossing state and Adam state, continuing at $3\times10^{-3}$ loses the region in all five seeds. Continuing at $3\times10^{-4}$ or $10^{-4}$ retains every margin through all 40 evaluations in all five seeds. Architecture determines whether the region can be entered; the optimizer determines whether the realized trajectory remains there.
+
+\subsection{Low-Cost Functional Reach Absorbs Long-Context Constraints}
+
+The registered full-state trajectory improves at each expansion of the active constraint pool and reaches its best AG News readout after five million distinct constraints (Figure~\ref{fig:scale}C). Every improvement is produced by the same three complete rank-8 cells; no attention or dense internal learned matrix is introduced.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig4_scale_and_constraints.pdf}
+\caption{Parameter volume, constraint throughput, and functional readout are different coordinates. (A) Trainable parameter counts. (B) Distinct constraints processed in each registered execution segment; the FRS point is its five-million-constraint continuation, while the larger controls start from random initialization. Hardware is one RTX 4060 Ti. (C) Selected best held-out BPB; the second line beside each point is top-1 at the same selected state. The intervention fixes hardware and approximately fixes wall time; constraint exposure is the architecture-dependent outcome.}
+\label{fig:scale}
+\end{figure}
+
+The scale controls separate parameter volume from realized function. At the selected best-BPB states, Reach1 records 3.3577 BPB and 34.20\% top-1, the 113.8M dense control records 3.8979/26.76\%, and the 1.02B sparse control records 3.9703/24.80\%. Panel B compares constraint throughput in approximately matched execution time. Panel C reports the readout attached to each registered segment: Reach1 includes its preceding acquisition and residence state, whereas both controls begin from random initialization, so it is not an equal-initialization learning-curve comparison. Neither larger random-from-scratch system reaches the FRS endpoint, although the FRS is $78.7\times$ smaller than the dense control and $705.3\times$ smaller than the sparse control in trainable parameters.
+
+Execution cost determines constraint exposure. Under approximately matched wall time on one GPU, FRS processes orders of magnitude more distinct constraints than either larger control (Figure~\ref{fig:scale}B). The functional outcome follows neither total parameters nor parameters active in one forward pass; it follows the reachable system under the constraints that execution can actually absorb.
+
+The 100-million-constraint stress test extends that trajectory without changing the architecture. WikiText BPB continues downward, top-1 continues upward, and the population median margin crosses zero (Figure~\ref{fig:stress}A--C). The same 1.446M trainable state therefore continues to absorb distinct constraints until its population readout crosses the capability boundary.
+
+AG News receives no replay. Its boundary decisions improve while BPB worsens, so the full probability response is not preserved (Figure~\ref{fig:stress}C). Eight complete-state restores reduce the learning rate by $256\times$; matched replay from the same restored states improves WikiText BPB after seven of eight events, while the remaining branch reaches a new best two million constraints later (Figure~\ref{fig:stress}D).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig5_100m_constraint_residence.pdf}
+\caption{One hundred million accepted constraints separate function acquisition from optimizer residence. The horizontal axis in (A)--(C) is attempted constraints so that rollback and replay remain chronological; orange vertical lines mark complete-state restore-and-halve events. (A) WikiText held-out BPB and the best state. (B) The median correct-versus-strongest-competitor margin crosses zero. (C) WikiText and AG News top-1 decisions; AG News receives no replay. (D) Matched first-million BPB change after restoring the same state and halving the learning rate; negative values improve. The hollow square marks restore four, whose trigger did not satisfy the written consecutive condition and remains disclosed.}
+\label{fig:stress}
+\end{figure}
+
+\subsection{Cross-Domain Constraints Recover the Active-Pool Dependence}
+
+The 100-million state is not unconditionally resistant to functional loss. With E2E alone, the same system acquires the new pool while both old-domain decision and distribution readouts deteriorate (Table~\ref{tab:pool}). The architecture remains reachable, but the function selected by the active constraints changes.
+
+Keeping old constraints jointly active changes that selected function. The joint pool still acquires E2E while preventing 64.6\% of the WikiText decision loss and 90.3\% of the AG News decision loss (Table~\ref{tab:pool}). The replay ratio is insufficient for exact decision preservation, although AG News distributional BPB improves beyond its starting value.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.1pt}
+\caption{Matched continuation from the same 100-million-constraint state. Both continuations receive the same five million E2E constraints; the joint pool additionally contains 1.25 million WikiText and 1.25 million AG News replay constraints.}
+\label{tab:pool}
+\begin{tabular}{lrrrrrr}
+\toprule
+Condition & \multicolumn{3}{c}{Top-1} & \multicolumn{3}{c}{BPB} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& E2E & Wiki & AG & E2E & Wiki & AG \\
+\midrule
+Reach1 start & .3638 & .5327 & .4219 & 4.9638 & 2.3453 & 3.4890 \\
+E2E only & .8994 & .3096 & .2908 & .4964 & 5.5372 & 6.0078 \\
+Joint pool & .8789 & .4536 & .4092 & .6149 & 2.8165 & 3.0962 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This intervention also localizes the earlier AG News improvement during WikiText-only continuation. WikiText and AG News share English lexical, syntactic, and distributional constraints; continued WikiText exposure can therefore support part of the AG News readout without explicit AG replay. Replacing that stream with the less overlapping E2E pool removes the effect. Reintroducing old constraints restores most of it. Functional retention follows the active compatible pool rather than the architecture alone.
+
+\subsection{Reach1.5 Preserves Constraints; Reach2 Reverse-Looks Them Up}
+
+Reach1.5 and the Reach2 token base use the causal paired recurrence in Equation~\ref{eq:causal-ph}, with byte and token interfaces, respectively. Reach1.5 isolates the interface effect. At 20 million constraints, the rank-16 summary, Reach1, and Reach1.5 record 3.0613, 2.7023, and 2.3753 BPB, respectively. Reach1.5 first passes Reach1's 100-million endpoint at 26.624 million constraints and continues to 2.1381 BPB at 92.16 million. It therefore reaches a readout that Reach1 required 100 million constraints to form after less than 27 million, while using 381,184 rather than 1,446,144 parameters. The result instantiates Equation~\ref{eq:dpi}: optimization can exploit distinctions presented by an interface, but cannot reconstruct target-relevant distinctions removed before the constraints act.
+
+Reach2's token base completes two corpus exposures in 21.41 minutes and reaches exhaustive validation/test BPB of 1.7059/1.7409. This is the next generation-level speed upgrade: a smaller state exposes more source text per update and reaches a stronger held-out readout in less wall time. The historical interventions then separate exposure from constraint selection.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.2pt}
+\caption{Constraint-interface evolution. Reach1.5 removes the rank-16 block summary and supervises every next-byte target. Its cumulative times combine the original selected-state time with the continuation time; all values are taken from registered trajectories.}
+\label{tab:reach2-interface}
+\begin{tabular}{lrrrr}
+\toprule
+Interface/state & Parameters & Constraints & Time (s) & BPB \\
+\midrule
+Rank-16 block summary & 824,064 & 20,000,000 & 881.16 & 3.0613 \\
+Reach1 at 20M & 1,446,144 & 20,000,000 & 3,648.22 & 2.7023 \\
+Reach1 at 100M & 1,446,144 & 100,000,000 & 22,238.68 & 2.3453 \\
+Reach1.5 source & 381,184 & 18,432,000 & 81.31 & 2.3625 \\
+Reach1.5 first pass & 381,184 & 26,624,000 & 115.28 & 2.3079 \\
+Reach1.5 selected & 381,184 & 92,160,000 & 383.74 & 2.1381 \\
+Reach2 token base & 729,088 & 310,795,068 & 1,284.43 & 1.7059 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two failed interventions identify the missing computation (Figure~\ref{fig:reverse-lookup}). Fixed-distance transport knows where a state is but not why it constrains the current output: median exhaustive test BPB changes only from 1.7273 to 1.7270, and one of three seeds passes both registered directions. Cumulative prefix mixing sees every earlier state but removes the identities of their relations: test BPB moves from 1.7226 to 1.7278, with zero of three seeds passing. The failure is not lack of history. It is loss of the address that makes a historical input relevant.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{fig7_constraint_reverse_lookup.pdf}
+\caption{Historical access becomes useful only when the current condition addresses a relation. (A) Fixed-distance transport preserves a location without a relevance predicate. (B) Complete-prefix mixing receives all earlier states but mixes their relation identities. (C) Reach2 uses the current token to match a prior input, retrieves the successor state, and supplies it to a terminal PH path. The operation is strictly causal and never inspects the target. (D) Median exhaustive-test BPB change relative to each parameter-matched local path. Only the constraint-addressed construction improves the population readout in all registered seeds. Exact values and budgets are reported in Appendix Table~\ref{tab:reach2-upgrade}.}
+\label{fig:reverse-lookup}
+\end{figure}
+
+Reach2 instantiates the missing operation as current condition $\rightarrow$ relation $\rightarrow$ historical input $\rightarrow$ readout. It does not implement unrestricted semantic retrieval: the relation is exact token recurrence, and the retrieved state is the successor of the most recent eligible occurrence. Irrelevant positions do not enter the routed channel.
+
+All three seeds pass the registered within-seed comparison. Over complete streams, Reach2 lowers median validation BPB from 1.6927 to 1.6599 and test BPB from 1.7282 to 1.6868 relative to the parameter-matched zero-route path (Table~\ref{tab:reach2}). Test top-1 rises from 26.28\% to 28.09\%. At positions where the selected historical successor equals the observed target, test top-1 rises from 40.75\% to 54.10\%. The same trainable path is therefore more effective when its second input contains a relation that constrains the current readout.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\caption{Reach2 complete-stream results. Local and routed rows are medians over seeds 101, 202, and 303. Exact top-1 is evaluated where the routed historical successor equals the observed target.}
+\label{tab:reach2}
+\begin{tabular}{lrrrrr}
+\toprule
+System & Val. BPB & Val. top-1 & Test BPB & Test top-1 & Exact top-1 \\
+\midrule
+Token PH base & 1.7059 & 26.11\% & 1.7409 & 25.88\% & --- \\
+Matched local path & 1.6927 & 26.57\% & 1.7282 & 26.28\% & 40.75\% \\
+Reach2 routed path & \textbf{1.6599} & \textbf{28.04\%} & \textbf{1.6868} & \textbf{28.09\%} & \textbf{54.10\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The routed head trains on five million targets in median 11.09 seconds while the 729,088 base parameters remain unchanged. Its median full-window GPU forward throughput is approximately 806,000 tokens/s; construction of the deterministic route reaches 6.52 million tokens/s on CPU. The upgrade sequence gives the mechanism directly: fixed transport does not know which state matters, cumulative mixing fails despite seeing the whole prefix, and constraint-addressed reverse lookup improves the complete population. Reach2 extracts a relevant historical input before applying the paired transformation.
+
+\fi
+
+\section{The Learning Decomposition}
+\label{sec:decomposition}
+
+The experiments combine with the preceding data-side interventions into one decomposition:
+\begin{equation}
+\boxed{\begin{gathered}
+\text{architecture supplies reachable functions,}\\[-1pt]
+\text{data determine the target function,}\\[-1pt]
+\text{optimization finds and stabilizes it.}
+\end{gathered}}
+\label{eq:decomposition}
+\end{equation}
+
+A registered $2\times2$ factorial tests the conjunction directly. Each
+architecture first fits the same old deterministic sequence function to
+top-1 accuracy $1.0$. The copied model and optimizer states then receive
+either a conventional correlated next-token stream, with the old pool
+removed, or the complete four-operation pool for 1,000 registered updates.
+Reach2 and the causal control contain 434,944 and 435,712 trainable
+parameters, respectively, and execute the same two optimizer steps per
+registered update.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{5.5pt}
+\caption{Architecture--data factorial. Counts are seeds satisfying the
+registered new-capability criterion and the 90\% old-function residence
+criterion. Every cell contains three seeds.}
+\label{tab:factorial-decomposition}
+\begin{tabular}{llrr}
+\toprule
+Architecture & Data pool & New capability & Old residence \\
+\midrule
+Reach2 & Correlated stream & $0/3$ & $0/3$ \\
+Reach2 & Four-operation pool & $3/3$ & $3/3$ \\
+Causal control & Correlated stream & $0/3$ & $0/3$ \\
+Causal control & Four-operation pool & $0/3$ & $3/3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only the reachable architecture under the function-specifying pool satisfies
+both criteria. Its median counterfactual exact-path readout is 99.22\% at
+four steps and 97.66\% at eight; counterfactual switching and nuisance
+invariance are 98.44\% and 97.66\%, while the old-function retained fraction
+is $1.0$. The three failed cells isolate the missing condition: correlated
+targets do not determine the new function in Reach2, the same functional pool
+does not make that response reachable in the matched causal control, and
+removing the old pool removes old-function residence.
+
+The three statements concern different objects. Compatible constraints cannot select a target outside $\mathcal R(\mathcal A)$. A large reachable family does not determine an answer while several members remain compatible with the data. A reachable and data-determined function does not appear when the optimizer never enters, or cannot remain inside, its capability region.
+
+The architecture interventions hold data, initial function, optimizer, parameter count, and trainable-state bytes fixed. Repeated complete pairs enter $\mathcal K_Q$ while one large pair and the matched residual organizations do not. Removing an information-destroying summary and preserving constraint-addressed history expand the effective family without assigning capability to a component. The data interventions hold architecture fixed. An available instruction remains unused when the response prefix supplies a shortcut; counterfactual pairing makes the instruction necessary; separate output anchors and factorial closure progressively eliminate the remaining shortcut functions. Mechanical repetition does not reproduce that effect. Readout-scoped balancing then preserves surface degrees that a fixed-story pool had removed while strengthening the registered opening readout. The active-pool interventions show the same rule after acquisition: prior functions leave their readout regions when the constraints defining them disappear. The optimizer interventions complete the decomposition. Smaller steps retain an already crossed exact region, while early rollback suppresses a story capability that appears later on the uninterrupted trajectory.
+
+The resulting design objective is not parameter maximization. For trainable-state budget $B$ and execution budget $C$, choose the number of complete paired transformations, their local ranks, and the minimal fixed separators so that the target family is reachable and executable:
+\begin{equation}
+\mathcal A^\star \in
+\operatorname*{arg\,max}_{\substack{
+\operatorname{state}(\mathcal A)\le B\\
+\operatorname{exec}(\mathcal A,T)\le C}}
+\Pr_{\lambda_0,\mathcal U}\!\left[\exists t\le T:Y_{\lambda_t}\in\mathcal K_Q\right].
+\label{eq:design}
+\end{equation}
+The density experiment shows that adding cells without preserving local rank can reduce reach. The separator experiment shows that dense fixed computation is unnecessary. The data ladder shows that more samples can leave the target underdetermined while a smaller counterfactual construction removes the relevant shortcut. The design problem is therefore joint: organize executable functional reach, preserve the distinctions on which constraints act, construct a pool that narrows the target readout, and use an optimizer schedule appropriate to acquisition or residence.
+
+\section{Related Work}
+\label{sec:related}
+
+Residual networks repeat learned corrections to a shared state \citep{he2016resnet}. Transformers organize token interaction and channel transformation through learned dense projections \citep{vaswani2017}. The matched controls instantiate these organizations directly. FRS changes the repeated object: each update to the shared state passes through a complete jointly trained pre/post composition around a fixed zero-parameter nonlinearity.
+
+Random-feature methods freeze a nonlinear map and train a readout \citep{rahimi2007random}. Adapters and low-rank adaptation add small trainable modules to pretrained systems \citep{houlsby2019,hu2022lora}. FRS is neither a frozen pretrained backbone nor a readout on fixed features. Its fixed operation can collapse to an elementwise separator, while all internal trainable computation is carried by repeated complete pairs. The system is trained from random initialization and the measured object is the final reachable function.
+
+The companion append-only study uses complete paired paths around a frozen pretrained computation to add functions while preserving earlier ones \citep{anonymous2026paths}. The present study turns that functional intervention into the architecture itself. The fixed body is reduced to a minimal separator; complete paired transformations become the repeating unit; and the target is no longer adaptation of an existing model but construction of a trainable function family.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The experiments separate learning into reachable family, functional constraint, and realized trajectory. Repeated complete P--F--H transformations enter an exact all-target region that one large pair and two matched residual organizations do not. Sufficient local rank is required; dense fixed computation is not. Reach1, Reach1.5, and Reach2 extend the same object by increasing constraint throughput, preserving target-relevant distinctions, and addressing the historical state that constrains the present output.
+
+The data experiments identify a second design object. Functional data control has four operations: vary a target while holding other variables fixed, vary other variables while preserving the target readout, repeat both controls through output positions, and keep every function that must coexist in one active pool. An instruction can be present, encoded, and continuously influential while remaining unnecessary to the learned function. Counterfactual pairing removes that shortcut and produces 100\% instruction switching. Anchored sequential weights provide a finite approximation to tokenwise closure; mechanical repetition does not reproduce their effect. Full factorial closure gives $64/64$ complete generation readouts in the reachable width-192 system, but a fixed full-story pool also collapses the matched-decoder opening distribution to one normalized form. Compiling the constraints around the registered opening spans gives $124/128$ joint control while retaining 15 opening forms. Data therefore specify both required dependence and which degrees remain free. The same factorial pool reaches its function earlier from a pretrained state, while the prior language function leaves its earlier readout region when its constraints disappear.
+
+Optimization supplies the final condition. Acquisition and residence require different evidence. A smaller step retains an already crossed exact region, yet an early rollback can stop a capability that later forms on the uninterrupted trajectory. Checkpoint selection and post-crossing residence control therefore answer different questions.
+
+Architecture asks whether a target function can exist within the executable family. Data ask whether the jointly active constraints leave one target function. Optimization asks whether the trajectory finds and retains it. Capability belongs to none of these components in isolation. It is the boundary decision of the complete system when reach, determination, and search meet.
+
+\paragraph{Evidence and reproducibility.}
+The release preserves frozen protocols, all reported runs, metric trajectories, item-level logits and margins, model and optimizer checkpoints, power samples, file manifests, figure-source tables, plotting code, and independent validation reports. Failed runs, transient crossings, restored states, and exhausted budgets remain in their registered cells.
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+\small
+
+\section{Configuration Ledger}
+\label{app:config}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Registered system configurations. Fixed operations in FRS contain zero trainable parameters.}
+\label{tab:config}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}}
+\toprule
+System & Architecture & Execution \\
+\midrule
+Exact FRS & Width 64; three complete rank-8 cells; 6,989 trainable parameters & Adam; acquisition $3\times10^{-3}$; residence $3\times10^{-4}$ or $10^{-4}$; ten seeds \\
+Residual controls & Three width-16 or six width-8 bottleneck residual blocks; state bytes matched & Same exact table, initialization, optimizer, and 10,000-update budget; ten seeds each \\
+Full-state FRS & Byte embedding width 16; flattened state 4,096; three complete rank-8 cells; 1,446,144 parameters & Context 256; BF16; AdamW; effective batch 32; deterministic distinct starts; RTX 4060 Ti \\
+100M stress continuation & Same unchanged full-state FRS and complete AdamW state & WikiText-103 raw bytes; 100M accepted distinct starts; evaluation every 1M; eight complete-state restore-and-halve events \\
+Reach1 E2E only & Exact copy of the 100M state; fresh AdamW; architecture unchanged & 5M E2E constraints; 32 per update; no WikiText or AG News replay \\
+Reach1 joint pool & Second exact copy; same E2E order, updates, and controller & 32 E2E + 8 WikiText + 8 AG News per update; 1.25M replay constraints from each old pool \\
+Block-summary precursor & 4,096 byte input; sixteen rank-16 block summaries; sixteen supervised targets; 824,064 parameters & 20M constraints; BF16; AdamW; RTX 4060 Ti \\
+Reach1.5 & One state and one target per byte; twelve causal PH levels; 381,184 parameters & 100M constraints; BF16; fused AdamW; no residence brake; RTX 4060 Ti \\
+Reach2 token base & Salesforce WikiText-103 raw-v1; train-only reversible byte-level BPE; width 96; twelve causal complete PH cells; tied 4,096-token interface; 729,088 parameters & Context 4,096 tokens; 310,795,068 targets; exhaustive archived validation/test splits; fused AdamW; BF16; RTX 4060 Ti \\
+Reach2 compact interface & Fixed 64-dimensional token identities; complete trainable input/output paths; unchanged twelve-cell core; 348,160 parameters & 20,480,000 matched targets; 82.10 s; BF16; RTX 4060 Ti \\
+Dyadic lookup & Frozen token base plus one fixed-distance terminal PH path; 4,608 added parameters & Three seeds; 10,240,000 targets per arm; matched local control \\
+Cumulative lookup & Frozen token base plus positive-kernel prefix PH path; 6,144 added parameters & Three seeds; 10,240,000 targets per arm; matched local control \\
+Reach2 routed path & Frozen token base plus one rank-8 terminal PH path; 3,840 added parameters & Three seeds; 5,001,216 targets per arm; matched zero-route control; complete validation and test scoring \\
+Instruction necessity & Width-193 paired system; 2,135,588 parameters; 256 unseen context--word combinations & Redundant versus counterfactual pools; 600 updates; three seeds; continued counterfactual exam to 3,000 updates \\
+Story constraint ladder & Width-192 paired story system; requested word, character, and place readouts & 12,288 stories; separate functional anchors; 2/4/8 weights; repetition and bridge controls; 64-query free-generation panel \\
+Constraint-scope audit & Same width-192 architecture and language-state initialization; 2,117,824 parameters & v40 interface diagnostic; v41 balanced $4\times4\times4$ opening pool plus raw-language pool; v42 matched stochastic replay; no replay training \\
+Matched factorial reach & Width 56 (346,424 parameters) versus width 192 (2,117,824); identical complete paired architecture & Same 16,384-row pool, batches, AdamW schedule, 8,000 updates, and no rollback \\
+Pretrained relearning & Function-preserving width-192 copy of the archived TinyStories state; 2,117,824 parameters & Same factorial pool and optimizer as matched wide arm; source constraints absent; unchanged old-capability readout \\
+Dense control & Width 768; depth 16; 12 heads; dense QKVO and $4\times$ FFN; 113,836,288 parameters & Random initialization; BF16; AdamW; 1,500 updates; effective batch 32; 1,308.93 s \\
+Sparse control & Width 768; 10 dense blocks plus 2 top-1 MoE blocks with 100 experts; 1,019,959,552 total and approximately 85M active parameters & Random initialization; no pretrained tensors; BF16; Adafactor; 1,500 updates; effective batch 8; 1,361.45 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Reach2 language ledger. Head rows are three-seed medians. The base remains frozen during terminal-path training.}
+\label{tab:reach2-ledger}
+\begin{tabular}{lrrrrrr}
+\toprule
+System & Total params. & Added & Targets & Time (s) & Val. BPB & Test BPB \\
+\midrule
+Token PH base & 729,088 & --- & 310,795,068 & 1,284.43 & 1.7059 & 1.7409 \\
+Matched local path & 732,928 & 3,840 & 5,001,216 & 11.09 & 1.6927 & 1.7282 \\
+Reach2 routed path & 732,928 & 3,840 & 5,001,216 & 11.09 & 1.6599 & 1.6868 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\caption{Reach2 historical-operation interventions. Each construction is compared with its own parameter-matched local path. Lower BPB is better. Pass counts use the frozen within-seed directional criteria.}
+\label{tab:reach2-upgrade}
+\begin{tabular}{lrrrrr}
+\toprule
+Historical operation & Added & Targets & Local test & Historical test & Pass \\
+\midrule
+Fixed-distance dyadic & 4,608 & 10.24M & 1.7273 & 1.7270 & 1/3 \\
+Complete-prefix mix & 6,144 & 10.24M & 1.7226 & 1.7278 & 0/3 \\
+Constraint-addressed & 3,840 & 5.00M & 1.7282 & \textbf{1.6868} & \textbf{3/3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact-Function Ledgers}
+\label{app:exact}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Registered ten-seed exact-function comparison. A crossing requires every one of 2,197 margins to be positive; stable requires 20 consecutive positive evaluations.}
+\label{tab:matched}
+\begin{tabular}{lrrrr}
+\toprule
+Architecture & Parameters & State bytes & Crossed & Stable \\
+\midrule
+P--F--H, 3 cells, dense fixed $F$ & 6,989 & 111,880 & $9/10$ & $9/10$ \\
+Residual network, 3 blocks & 6,989 & 111,856 & $0/10$ & $0/10$ \\
+Residual network, 6 blocks & 6,989 & 111,880 & $0/10$ & $0/10$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Fixed-operation ablation with three rank-8 complete cells.}
+\label{tab:separator}
+\begin{tabular}{lrrr}
+\toprule
+Fixed operation $F$ & Stable seeds & Median first crossing & Trainable parameters \\
+\midrule
+Elementwise nonlinear & $10/10$ & 887.5 & 6,989 \\
+Dense orthogonal & $9/10$ & 6,500 & 6,989 \\
+Signed permutation & $7/10$ & 3,625 & 6,989 \\
+Identity & $0/10$ & --- & 6,989 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Long-Context Execution Ledger}
+\label{app:language}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\caption{Long-context operating points. Accepted and attempted stress counts differ because rollback replays discarded positions.}
+\label{tab:scale}
+\begin{tabular}{llrrrrrr}
+\toprule
+System & Validation & Parameters & Accepted & Attempted & Time (s) & Best BPB & Top-1 at best BPB \\
+\midrule
+Full-state P--F--H & AG News & 1,446,144 & 5,000,000 & 5,000,000 & 945.00 & 3.3577 & 0.3420 \\
+Dense Transformer & AG News & 113,836,288 & 48,000 & 48,000 & 1,308.93 & 3.8979 & 0.2676 \\
+Sparse 1B & AG News & 1,019,959,552 & 12,000 & 12,000 & 1,361.45 & 3.9703 & 0.2480 \\
+Full-state stress & WikiText & 1,446,144 & 100,000,000 & 122,000,000 & 22,238.68 & 2.3438 & 0.5327 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validation and Source Map}
+\label{app:validation}
+
+Figures~\ref{fig:architecture}, \ref{fig:structure}, and \ref{fig:minimal} use archived exact-function run ledgers; Figure~\ref{fig:scale} uses the copied summaries in \texttt{SOURCE\_DATA.md}. Figure~\ref{fig:reach-evolution} is a source-level architecture map. Figure~\ref{fig:reverse-lookup} is rebuilt from the fixed-distance, complete-prefix, and constraint-addressed result ledgers; its BPB effects are independently recomputed from those JSON files. Figure~\ref{fig:data-determination} is rebuilt from the instruction-counterfactual, natural-story constraint, matched-width, and pretrained-relearning ledgers. Its source tables retain the common metric and identify distinct interventions rather than joining them as one trajectory. Table~\ref{tab:controlled-freedom} is recomputed from the finite-objective diagnostic, balanced-constraint result, and no-training matched-decoder replay. Tables~\ref{tab:pretrained-pool} and \ref{tab:pool} are recomputed from the old-capability audit and the two validated Reach1 continuation ledgers. Tables~\ref{tab:reach2-upgrade} and \ref{tab:reach2-ledger} are recomputed from the validated Reach2 base and terminal-path results. Independent validation recomputes all reported counts, costs, readouts, figure rows, comparison rows, and checkpoint loads.
+
+\end{document}
