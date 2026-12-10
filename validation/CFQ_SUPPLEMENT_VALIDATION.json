@@ -45,14 +45,16 @@
       "complete_with_correct_source_anchors": 252
     }
   },
-  "zip_sha256": "f6edbd8fc749e2f0cc9669a9b05bed78caa397d42e3a56979c422ccfac2900f5",
-  "paper_sha256": "7e2f28542d2c20d76ec778bbdfc1658615ab2c6e1844e003c55b94030e0f7f45",
+  "zip_sha256": "433115c98197670de2048456295cb04a037cb17ce8766fc18de69abe557ef093",
+  "paper_sha256": "565cbe9575a1e7bc9d3e6d510af78b3091afb436842e7bfdd233b14dd0352bf4",
   "base_full_archive_unchanged": true,
   "revised_files": [
+    "README.md",
     "paper/Functional_Reachability_Systems.pdf",
     "paper/source/main.pdf",
-    "paper/source/main.tex"
+    "paper/source/main.tex",
+    "paper/source/sections_three_stage.tex"
   ],
   "evidence_files_byte_identical": true,
-  "inference_validation_provenance": "Fresh GPU inference performed for v1r5-supplement; all inference code, data, and checkpoint bytes are unchanged in v1r6-supplement."
+  "inference_validation_provenance": "Fresh GPU inference performed for v1r5-supplement; all inference code, data, and checkpoint bytes are unchanged in v1r7-supplement."
 }
