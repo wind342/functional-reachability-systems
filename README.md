@@ -1,5 +1,7 @@
 # Functional Reachability Systems
 
+> **A function-first learning-system paradigm beyond parameter-centric neural networks.**
+
 **Architecture Supplies the Family, Data Determine the Function**
 
 [Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Evidence release](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
