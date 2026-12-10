@@ -1,0 +1,4 @@
+condition,updates,median_switch_success_percent,seeds
+Redundant pool,600,1.3020833333333335,3
+Counterfactual pool,600,99.47916666666666,3
+Counterfactual continued,3000,100.0,3

@@ -1,0 +1,4 @@
+operation,local_test_bpb,historical_test_bpb,delta_test_bpb,pass_count,seed_count,added_parameters,targets_per_arm,status
+Fixed-distance transport,1.7272774906707873,1.7269917541131907,-0.0002857365575965609,1,3,4608,10240000,NOT_SUPPORTED
+Complete-prefix mixing,1.7225628374704454,1.7277775296465812,0.005214692176135793,0,3,6144,10240000,NOT_SUPPORTED
+Constraint-addressed lookup,1.728206134482976,1.6867743336314847,-0.04143180085149134,3,3,3840,5001216,SUPPORTED

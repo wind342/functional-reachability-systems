@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "exact_function_source_validation": "PASS",
+  "exact_figure_source_tables_verified": 7,
+  "scale_rows_recomputed_from_json": 3,
+  "stress_trace_rows_verified": 123,
+  "stress_replay_rows_verified": 8,
+  "reach15_continuation_validation": "PASS",
+  "stress_checkpoint_safe_loads": 21,
+  "stress_validation_status": "VALIDATED_WITH_DISCLOSED_PROTOCOL_DEVIATION",
+  "reach1_source_sha256_match": true,
+  "reach1_baseline_match": true,
+  "reach1_table_rows_verified": 3,
+  "reach1_validation_status": {
+    "e2e_only": "PASS",
+    "joint_pool": "PASS"
+  },
+  "reach2_corpus_manifest": {
+    "status": "PASS",
+    "source_dataset": "Salesforce/wikitext:wikitext-103-raw-v1",
+    "vocab_size": 4096,
+    "split_tokens": {
+      "train": 155397534,
+      "validation": 325248,
+      "test": 371837
+    },
+    "byte_roundtrip_verified": true
+  },
+  "reach2_upgrade_values": {
+    "dyadic_local": 1.7272774906707873,
+    "dyadic": 1.7269917541131907,
+    "cumsum_local": 1.7225628374704454,
+    "cumsum": 1.7277775296465812
+  },
+  "reverse_lookup_figure_rows_verified": 3,
+  "reverse_lookup_figure_data_sha256": "80bc8627c2537d9b2f8f06ff74776e99633b18401df9dee8140ca81e7de88af8",
+  "reverse_lookup_provenance_sha256": "2aadd5d5fa74dfc4e4a2c102011bdc8dec149a39366e4f51a987596c58c67ed1",
+  "reach2_seed_direction_passes": {
+    "101": true,
+    "202": true,
+    "303": true
+  },
+  "reach2_compact_interface": {
+    "status": "NOT_SUPPORTED",
+    "parameters": 348160,
+    "matched_targets": 20480000,
+    "initial_bpb": 3.5631730032196214,
+    "selected_bpb": 2.6248961036511282,
+    "direct_matched_bpb": 1.96091265484164
+  },
+  "reach2_support_status": {
+    "block_summary_audit": "PASS",
+    "information_preserving_audit": "PASS",
+    "reach15_continuation_audit": "PASS",
+    "reach15_checkpoint_replay": "PASS",
+    "base_audit": "PASS",
+    "compact_audit": "PASS",
+    "lookup_audit": "PASS",
+    "route_audit": "PASS",
+    "composition": "SUPPORTED"
+  },
+  "reach2_support_sha256": {
+    "block_summary_audit": "091e18a819244abc1a77e7f06180aec3e57fb608971f4627b0c4009743f6a81e",
+    "information_preserving_audit": "df83f1bec412c34ce1fe3a304b1e221d63ad4634495376caf9918717c1b016a7",
+    "reach15_continuation_audit": "e90e5b229d306d0848bdc0be503134529781420e546e546981800c74e9f50352",
+    "reach15_checkpoint_replay": "bea96f517945bfc95a8d7323358f322d31ea953482a9a4c9cd103d2807cb1bfa",
+    "base_audit": "4037264c5e1f227d65e816f308f738097ee222be1f845c6b1df2099bbbd4558a",
+    "compact_audit": "bea93711cedaa0dd5f6ba08f6d6c93c6cd27186261cbdf9429825944bac8509c",
+    "lookup_audit": "3b78768ff1db6af2723275f620c327289041f210227fd90bca4daa8e592fc2be",
+    "route_audit": "0b4679ac7c170ca2d940b8c283838ac976fd25e2f756f351a2a8fec79ae14fc9",
+    "composition": "7357fc3411f280a1b15b83194c6418a406312c020b1d38a7d7a024016729ee95"
+  },
+  "constraint_specificity": {
+    "v40_opening_counts": {
+      "character": 12,
+      "place": 13,
+      "word": 22,
+      "joint": 4
+    },
+    "v41_joint_opening": 0.96875,
+    "v41_place_opening": 1.0,
+    "v34_surface_forms": 1,
+    "v41_surface_forms": 15,
+    "v41_surface_entropy_bits": 2.6440837743549976,
+    "v41_validation_status": "PASS",
+    "v42_validation_status": "PASS"
+  },
+  "architecture_data_factorial": {
+    "status": "TARGET_COMPLETE",
+    "arms_verified": 12,
+    "groups": {
+      "reach2+conventional": {
+        "new_capability_seeds": 0,
+        "old_resident_seeds": 0,
+        "conjunction_seeds": 0
+      },
+      "reach2+functional": {
+        "new_capability_seeds": 3,
+        "old_resident_seeds": 3,
+        "conjunction_seeds": 3
+      },
+      "transformer+conventional": {
+        "new_capability_seeds": 0,
+        "old_resident_seeds": 0,
+        "conjunction_seeds": 0
+      },
+      "transformer+functional": {
+        "new_capability_seeds": 0,
+        "old_resident_seeds": 3,
+        "conjunction_seeds": 0
+      }
+    }
+  },
+  "figures_present": 8,
+  "manuscript_anchors_checked": 49,
+  "source_json_sha256": {
+    "frs_5m": "ea7d5b856dd08d1173ff4d4d2b3ebc186708b705376a549a381dfdca36605fb9",
+    "dense_113m": "aecc16c74039815af830b52089cac1f0803b97b0447ec973f3b57061bd2162d9",
+    "sparse_1b": "7908bc40badf318a5f03211c96053945b5831b62588c4af4914087357f388da2",
+    "stress_100m": "5ce7a69f7fd3495e5f887376dcbe8fea9233aed3e083650083532be620327940",
+    "reach1_e2e_only": "9beb171548f6ac181ac3800e442db22a6df692521c72fa4dcbe8219f929c20c9",
+    "reach1_joint_pool": "d6cbcdb4dff1f757fdc1b56f178a7f8516be0181fe4856deacaf59b2b222fa25",
+    "reach2_block_summary": "ef9ecaaa1bd0c82a3f2d9e69e9e8f9363fd6b567edcc227ef8f066b2b75161a0",
+    "reach2_information_preserving": "e896bc54d5d0220a3172b50627a9adf0f4f48d986dd78000dc619a11159ee5d8",
+    "reach15_continuation": "8ecd7af54b0e47c8f56b9277428c04656400458daebfc8c4241f77e77531ec41",
+    "reach2_base": "8b31124a2e95e6a214463f52d7907d603a27aaacf8a26cfeb29ebc24114df78b",
+    "reach2_corpus": "c1f11cddd64cf9d4da12a22bf3899fec390ea25f044441b58af1d8399a13b9b9",
+    "reach2_compact": "408cba25578b10e2245aab9b6e8ddefda5b092abc71c6ea7161edb59eec6475a",
+    "reach2_dyadic": "78070cb440d2a60149f9f824016bf68490f72baf291fd97290f894b04e803311",
+    "reach2_cumsum": "88caa52bfc1ec9a791c61ca218845a149bd56ef9a55c64c1265dc2671ade19b3",
+    "reach2_route": "8bc157fcfb9ff408531021c70300fca5987cf8bfc698696df40a7990a27975da",
+    "instruction_counterfactual": "00fac550c9651dded68529a989fe4ef44d8481f8a0437be695a8d8b3fb412525",
+    "instruction_continuation": "00c10e17c2865ef6780bf035ceffddcaf898f03cdc2e18efcf303a75506a52f5",
+    "factorial_compact": "6776f88ee7c9a47a00d04111d6290e9e9c494d2cafb394b6d4a4b4c8dea8097c",
+    "factorial_wide": "55688c7ac49c2f6a563e0d32bac1e3ba67961a9653c102d6fc2045456cd787b9",
+    "factorial_pretrained": "ce836f874df26894e9d8ee48e882a4a533625ce1ab59826ec7cd42715b997d80",
+    "factorial_old_capability": "c7a16319fa144d0e4f40f572ab6199c1a61fb18b0c72db742e05f1c4039d62d0",
+    "finite_objective_v40": "2bbafe3857d6f9e5acac3aebd952cd9cb615402e0c9283c33584cba18a0202d7",
+    "place_diagnostic_v40": "ac137f32580fbc312633b9a9e6c47a03435276b98a5fa958c613bf88e7d07eaa",
+    "balanced_constraints_v41": "e1ad9743c29d5bac6b5f006b6792fa6ed4a3b55e91ca2e176807dac40b688205",
+    "balanced_validation_v41": "2a997930fd9e71f41bce90ce913253f3fd3d28d5a15dfe783dc36795d552c796",
+    "surface_replay_v42": "5ad916d2df3ba82573ecf56766f9716f22cb2828e123bd137a5e33717488a2d1",
+    "surface_validation_v42": "0f66e9c90cae891f4bf5a88b2caff9ab9d73f0909aa4e3a4c26dc8046ad5e0a2",
+    "decomposition_factorial": "d1fde79dc7c1b718f4fd18752b5ddca909ef872b34fda2c8b6b3fbc44916fd85"
+  },
+  "stress_validation_sha256": "8586f1bffe14fdb6d630dacfcf94f6628baede1bcf6380111ac9070c1686c78a",
+  "reach1_validation_sha256": {
+    "e2e_only": "a5d5cb6fe2ad9aaa9939f423a2b0e5edb13813c75b826e7b0c11165179791ea4",
+    "joint_pool": "d7032b18e918a51c80f3aff0e8b6d05521b2371aff1cb25245007891515cc1d2"
+  },
+  "reach1_table_sha256": "2d6c916b99f78a78dc74982d9adb8d7df23480fcec89f58317c23be3a3697ff8",
+  "table_sha256": {
+    "fig1_matched_architectures.csv": "d6288133850113900432ffe5b2ae7c893587cd6352b4901ea3b42c22dcf4919a",
+    "fig1_topology_prototype.csv": "af307badbfedf93b5617905c88824c3f625bc067d6a69dccdddb49dd3da2a25a",
+    "fig2_density.csv": "a4fda3ed83520f1fecd96dbf0188996a9fd078ecbb80d441907a011cdf0a0902",
+    "fig2_rank_compression.csv": "87708160f29d59b09305b238c5a88052dbff178ad6a18b2ea295d83828e5afcc",
+    "fig2_stability.csv": "c98f4c6b478508d154d8082fca3fae3ccc524fa7f2d961270902d805e171b1f9",
+    "fig3_isolated_cost.csv": "d3ebddeac0a5c7affc9a02c2515794397730d8dad3bcfd728428198cd3a18eaa",
+    "fig3_separator_ablation.csv": "bb55981c2beae751d82291cb27ae4cd7b8ce85bd0b54d67a14110b8b4fa89dab"
+  }
+}

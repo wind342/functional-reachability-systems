@@ -1,0 +1,19 @@
+{
+  "schema": "frs-constraint-reverse-lookup-figure-v1",
+  "sources": {
+    "Fixed-distance transport": {
+      "path": "output/frs_terminal_pfh_lookup_v1/formal/RESULT.json",
+      "sha256": "78070cb440d2a60149f9f824016bf68490f72baf291fd97290f894b04e803311"
+    },
+    "Complete-prefix mixing": {
+      "path": "output/frs_terminal_cumsum_pfh_v1/formal/RESULT.json",
+      "sha256": "88caa52bfc1ec9a791c61ca218845a149bd56ef9a55c64c1265dc2671ade19b3"
+    },
+    "Constraint-addressed lookup": {
+      "path": "output/frs_language_constraint_route_pfh_v2/formal/RESULT.json",
+      "sha256": "8bc157fcfb9ff408531021c70300fca5987cf8bfc698696df40a7990a27975da"
+    }
+  },
+  "derived_csv": "manuscript/functional_reachability_systems_v2/figure_data/fig7_constraint_reverse_lookup.csv",
+  "transformation": "Three-seed medians of exhaustive-test BPB are recomputed from each registered local and historical arm. Delta is historical minus matched local."
+}
