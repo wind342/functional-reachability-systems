@@ -9,6 +9,7 @@
 \usepackage{url}
 \usepackage{microtype}
 \usepackage[section]{placeins}
+\usepackage{needspace}
 \hypersetup{hidelinks}
 \graphicspath{{figures/}}
 
@@ -23,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-Learning has three distinct objects: the functions an architecture can reach, the functions left compatible with its data, and the trajectory produced by optimization. We study them in \emph{Functional Reachability Systems} (FRS), which repeat complete paired transformations $x_{i+1}=x_i+H_i(F_i(P_i(x_i)))$ around fixed zero-parameter nonlinear separators. With data, initialization, optimizer, and 6,989 trainable parameters matched, an elementwise FRS crosses and stably retains every margin of a 2,197-target modular function in $10/10$ seeds; two residual organizations do so in $0/20$. Reach1, Reach1.5, and Reach2 then preserve progressively more target-relevant information while increasing constraint throughput: Reach2 processes 310.8 million next-token constraints from random initialization in 21.41 minutes, and a 3,840-parameter constraint-addressed path improves median exhaustive test BPB from 1.7282 to 1.6868 in $3/3$ seeds. Architecture alone does not select the function. We therefore introduce a four-operation functional data-control program: vary the target while holding other variables fixed, vary other variables while preserving the target, propagate both controls through output positions, and keep all functions that must coexist in one active pool. An instruction tag yields $0/5$ required-word capabilities when the response prefix makes the instruction dispensable. Pairing the same context with counterfactual instruction-selected targets gives 100\% switch success in every seed and 98.05\% median held-out accuracy. A natural-story ladder separates data volume, functional specification, and unspecified surface freedom. Scale alone gives $3/64$ complete readouts, mechanical repetition gives $12/64$, and a full factorial pool gives $64/64$. Under matched stochastic decoding, that fixed-story solution uses one normalized opening form in $64/64$ outputs. Holding the 2.117M-parameter architecture and language-state initialization fixed, a readout-scoped balanced pool instead gives $128/128$ place control, $124/128$ joint opening control, and 15 opening forms. Finally, uninterrupted acquisition reaches functions suppressed by an early rollback rule, whereas smaller steps improve residence after confirmed crossing. Architecture supplies the family, data determine the surviving function, and optimization finds and stabilizes it.
+Learning has three distinct objects: the functions an architecture can reach, the functions left compatible with its data, and the trajectory produced by optimization. We study them in \emph{Functional Reachability Systems} (FRS), which repeat complete paired transformations $x_{i+1}=x_i+H_i(F_i(P_i(x_i)))$ around fixed zero-parameter nonlinear separators. With data, initialization, optimizer, and 6,989 trainable parameters matched, an elementwise FRS crosses and stably retains every margin of a 2,197-target modular function in $10/10$ seeds; two residual organizations do so in $0/20$. Reach1, Reach1.5, and Reach2 extend this construction by preserving target-relevant context and increasing constraint throughput. Reach2 processes 310.8 million next-token constraints from random initialization in 21.41 minutes. We then formulate \emph{goal-directed functional constraint training}: specify the required readouts, construct variation and invariance groups, train the groups jointly, and repair relations exposed by functional acceptance. The unit of data design is a relation group. Compatible groups remain intact instead of being partitioned by a fixed ratio. Counterfactual instruction targets produce 100\% switch success in every seed. A complete story pool gives $64/64$ joint readouts but fixes all openings to one form; a balanced opening specification gives $124/128$ joint control and 15 forms in the same 2.117M-parameter architecture. A CFQ construction study repairs omitted attributes and bindings in an unchanged 2.044M-parameter model. After 1,500 continuation updates, approximately 75 seconds, its selected state produces all 7,316 specified queries exactly. Without further training, it gives exact outputs for $256/256$ new attribute-order variants and $252/256$ new action combinations; entity rebinding gives $42/256$. Finally, uninterrupted acquisition reaches functions suppressed by early rollback, whereas smaller steps improve residence after confirmed crossing. Architecture supplies the family, data specify the required functional relations, and optimization finds and stabilizes their common solution.
 \end{abstract}
 
 \section{Learning as Reach, Constraint, and Search}
@@ -42,13 +43,13 @@ m_q(Y)=Y^{y_q}(q)-\max_{k\ne y_q}Y^k(q),
 \end{equation}
 and define the full-capability region
 \begin{equation}
-\mathcal K_Q=\{Y:\min_{q\in Q}m_q(Y)>0\}.
+\mathcal K_Q=\{Y: \min_{q\in Q}m_q(Y)>0\}.
 \label{eq:region}
 \end{equation}
 The target function is reachable when $\mathcal R(\mathcal A)\cap\mathcal K_Q$ is nonempty. A training trajectory demonstrates operational reach when it enters that intersection. Parameter count and compute describe an implementation of this family; they do not define capability by themselves.
 
 \paragraph{Scientific objective.}
-We study machine-learning systems in a functional coordinate: architecture specifies the reachable function family, data determine the surviving function, and optimization produces and stabilizes the realized trajectory. The purpose is to reorganize machine-learning system design around these three experimentally separable objects. Every empirical claim is evaluated by a matched intervention that changes one object while holding the others fixed.
+We study machine-learning systems in a functional coordinate: architecture specifies the reachable function family, data determine the surviving function, and optimization produces and stabilizes the realized trajectory. The purpose is to reorganize machine-learning system design around these three experimentally separable objects. Matched interventions separate their effects; functional construction studies combine them to realize an explicit specification. Successful and failed interventions establish which changes supply reach, determine the required response, or alter the optimization trajectory.
 
 This coordinate follows the Training--Learning--Inference account of capability as a boundary decision on a continuous functional readout \citep{anonymous2027tli}. The companion data studies identify how coherent bridges and jointly active compatible constraints determine unseen functional solutions \citep{anonymous2026bridges,anonymous2026constraints}. The companion path studies show that parameter proximity is not functional proximity and that a complete pre/post composition reaches functions absent from either side and from their additive counterfactual \citep{anonymous2026lowrank,anonymous2026paths}. We make that complete composition the repeating architectural object.
 
@@ -67,7 +68,7 @@ Data act on the reachable family. For training constraints $D$, let
 \mathcal R(\mathcal A;D)=\{Y\in\mathcal R(\mathcal A):\mathcal L_D(Y)=0\}.
 \label{eq:data}
 \end{equation}
-Data determine target $q$ when
+Here $\mathcal L_D$ denotes violation of the specified functional constraints. Data determine target $q$ when
 \begin{equation}
 \{\arg\max_kY^k(q):Y\in\mathcal R(\mathcal A;D)\}=\{y_q\}.
 \label{eq:unique}
@@ -81,7 +82,7 @@ An interface cannot reconstruct target-relevant distinctions that it erases befo
 
 Functional reach is useful only when it is executable. Execution cost determines how many constraints can act on the system within a fixed budget, and therefore how much of the reachable family data can eliminate. FRS expands reach by repeating complete paired transformations around minimal fixed operations. It does not enlarge the fixed computation: $F_i$ remains a zero-parameter separator, while trainable freedom is concentrated in the complete path that acts before and after it. Low execution cost and high functional reach are thus one architectural objective rather than separate compression and accuracy objectives.
 
-The paper follows the three objects directly. Section~\ref{sec:architecture} asks which functions the architecture makes reachable and develops the system chronologically from the exact paired cell through Reach1, Reach1.5, and Reach2. Section~\ref{sec:data} asks how data make an input necessary, eliminate shortcut functions, close a factorial constraint family, and control capability residence. Section~\ref{sec:optimization} separates acquisition from residence. Within each section, successful and failed interventions appear in experimental order; a failure is retained only when it removes a competing explanation for the next result.
+The paper follows the three objects directly. Section~\ref{sec:architecture} develops executable reach from the exact paired cell through Reach1, Reach1.5, and Reach2. Section~\ref{sec:data} introduces goal-directed functional constraint training and follows its evidence from instruction dependence through controlled story generation to complete query construction. Section~\ref{sec:optimization} separates acquisition from residence. Within each part, the experimental sequence identifies which missing condition the next intervention supplies.
 
 \input{sections_three_stage}
 
@@ -410,25 +411,36 @@ Random-feature methods freeze a nonlinear map and train a readout \citep{rahimi2
 
 The companion append-only study uses complete paired paths around a frozen pretrained computation to add functions while preserving earlier ones \citep{anonymous2026paths}. The present study turns that functional intervention into the architecture itself. The fixed body is reduced to a minimal separator; complete paired transformations become the repeating unit; and the target is no longer adaptation of an existing model but construction of a trainable function family.
 
+Behavioral testing specifies minimum functionality, invariance, and directional expectations \citep{ribeiro2020checklist}. Metamorphic relations have also been used to construct training groups \citep{chen2021metamorphic}, and counterexample-guided augmentation uses failures to generate additional training data \citep{dreossi2018counterexample}. Our method organizes these relational operations around a declared functional domain: compile complete control groups, allocate supervision to the required readouts, keep the groups jointly active, and use functional acceptance to repair the specification. The story and query experiments implement this procedure on complete generated outputs.
+
 \section{Conclusion}
 \label{sec:conclusion}
 
 The experiments separate learning into reachable family, functional constraint, and realized trajectory. Repeated complete P--F--H transformations enter an exact all-target region that one large pair and two matched residual organizations do not. Sufficient local rank is required; dense fixed computation is not. Reach1, Reach1.5, and Reach2 extend the same object by increasing constraint throughput, preserving target-relevant distinctions, and addressing the historical state that constrains the present output.
 
-The data experiments identify a second design object. Functional data control has four operations: vary a target while holding other variables fixed, vary other variables while preserving the target readout, repeat both controls through output positions, and keep every function that must coexist in one active pool. An instruction can be present, encoded, and continuously influential while remaining unnecessary to the learned function. Counterfactual pairing removes that shortcut and produces 100\% instruction switching. Anchored sequential weights provide a finite approximation to tokenwise closure; mechanical repetition does not reproduce their effect. Full factorial closure gives $64/64$ complete generation readouts in the reachable width-192 system, but a fixed full-story pool also collapses the matched-decoder opening distribution to one normalized form. Compiling the constraints around the registered opening spans gives $124/128$ joint control while retaining 15 opening forms. Data therefore specify both required dependence and which degrees remain free. The same factorial pool reaches its function earlier from a pretrained state, while the prior language function leaves its earlier readout region when its constraints disappear.
+The data experiments establish a second design object: the functional constraint pool. Its construction begins with the intended output and specifies dependence, invariance, sequential requirements, and coexistence. These operations are purpose-dependent. Full factorial story control gives $64/64$ complete readouts while fixing the opening form; specifying only the required opening fields gives $124/128$ joint control and 15 forms. In query generation, jointly controlling attribute variation, omission, binding, and scope changes $299/920$ complete outputs into $920/920$ and satisfies all 7,316 constructed requirements. The architecture is unchanged. The new functional relations are supplied through the training pool. At the unchanged selected state, they extend to new attribute orders and action combinations, while new entity bindings expose a remaining gap.
+
+Goal-directed functional constraint training makes this process operational: define a function, compile its relations, solve them jointly, inspect the realized output, and repair missing constraints. Data allocation follows the functional dependency structure. Acceptance checks the declared domain; separate probes measure how the realized function extends to unsupplied expressions and combinations. The main scaling problem is construction of a sufficiently covering, internally compatible pool without removing the freedom the task should preserve.
 
 Optimization supplies the final condition. Acquisition and residence require different evidence. A smaller step retains an already crossed exact region, yet an early rollback can stop a capability that later forms on the uninterrupted trajectory. Checkpoint selection and post-crossing residence control therefore answer different questions.
 
 Architecture asks whether a target function can exist within the executable family. Data ask whether the jointly active constraints leave one target function. Optimization asks whether the trajectory finds and retains it. Capability belongs to none of these components in isolation. It is the boundary decision of the complete system when reach, determination, and search meet.
 
 \paragraph{Evidence and reproducibility.}
-The release preserves frozen protocols, all reported runs, metric trajectories, item-level logits and margins, model and optimizer checkpoints, power samples, file manifests, figure-source tables, plotting code, and independent validation reports. Failed runs, transient crossings, restored states, and exhausted budgets remain in their registered cells.
+The source archive preserves protocols, reported runs, metric trajectories, item-level readouts, model and optimizer checkpoints, power samples, file manifests, figure-source tables, plotting code, and independent validation reports. The query construction additionally preserves its relation groups, exact prompts and outputs, exposure counts, and both selected and terminal checkpoints. Its subsequent generalization probes preserve the fixed question lists, original-checkpoint hash, and every generated output. Failed runs, transient crossings, restored states, and exhausted budgets remain in their original records.
 
 \bibliography{references}
 \bibliographystyle{tmlr}
 
 \appendix
 \small
+
+\section{Validation and Source Map}
+\label{app:validation}
+
+\texttt{SOURCE\_DATA.md} maps every figure and table to its archived runs and plotting inputs. The manuscript validator checks exact-function crossings, population readouts, execution costs, story generation, and active-pool continuations. Figures~\ref{fig:reach-evolution} and \ref{fig:goal-training} are architectural and procedural schematics. Figure~\ref{fig:data-determination} distinguishes separate interventions from a continuous trajectory. For Tables~\ref{tab:cfq-repair}, \ref{tab:cfq-groups}, and \ref{tab:cfq-ledger}, validation independently compares every prediction string with its target and checks group membership and actual exposure. Source hashes and recomputed values appear in \texttt{VALIDATION\_REPORT.json}; \texttt{FUNCTIONAL\_TRAINING\_VALIDATION.json} records the query checks separately. \texttt{GENERALIZATION\_VALIDATION.json} independently recounts the new-question outputs and verifies their exclusion from the preceding constraint pools.
+
+\clearpage
 
 \section{Configuration Ledger}
 \label{app:config}
@@ -557,9 +569,74 @@ Full-state stress & WikiText & 1,446,144 & 100,000,000 & 122,000,000 & 22,238.68
 \end{tabular}
 \end{table}
 
-\section{Validation and Source Map}
-\label{app:validation}
+\section{Functional Query Construction and Continuation}
+\label{app:cfq}
 
-Figures~\ref{fig:architecture}, \ref{fig:structure}, and \ref{fig:minimal} use archived exact-function run ledgers; Figure~\ref{fig:scale} uses the copied summaries in \texttt{SOURCE\_DATA.md}. Figure~\ref{fig:reach-evolution} is a source-level architecture map. Figure~\ref{fig:reverse-lookup} is rebuilt from the fixed-distance, complete-prefix, and constraint-addressed result ledgers; its BPB effects are independently recomputed from those JSON files. Figure~\ref{fig:data-determination} is rebuilt from the instruction-counterfactual, natural-story constraint, matched-width, and pretrained-relearning ledgers. Its source tables retain the common metric and identify distinct interventions rather than joining them as one trajectory. Table~\ref{tab:controlled-freedom} is recomputed from the finite-objective diagnostic, balanced-constraint result, and no-training matched-decoder replay. Tables~\ref{tab:pretrained-pool} and \ref{tab:pool} are recomputed from the old-capability audit and the two validated Reach1 continuation ledgers. Tables~\ref{tab:reach2-upgrade} and \ref{tab:reach2-ledger} are recomputed from the validated Reach2 base and terminal-path results. Independent validation recomputes all reported counts, costs, readouts, figure rows, comparison rows, and checkpoint loads.
+\paragraph{Domain and data source.}
+The compiler uses the official CFQ MCD1 training vocabulary and query schema. Every schema literal has a recorded source witness; all 177 questions overlapping that source have identical canonical labels. The control products below define the new acceptance domain. No vocabulary symbol is added.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Complete relation groups in the query specification. Groups overlap; their union contains 7,316 distinct questions. All listed groups are simultaneously exact at the selected checkpoint.}
+\label{tab:cfq-groups}
+\begin{tabular}{lrrp{.45\linewidth}}
+\toprule
+Group & Count & Rows/group & Construction \\
+\midrule
+Attribute & 144 & 48 & $3$ gender $\times\,4$ nationality $\times\,4$ verb expressions \\
+Scope & 48 & 48 & $3$ gender $\times\,4$ nationality $\times\,2$ owners $\times\,2$ query heads \\
+Named entity & 3 & 48 & $12$ distinct subject--object pairs $\times\,4$ verb expressions \\
+Standalone attribute & 4 & 47 & $3\times4\times4$ attribute/role product, excluding the empty requirement \\
+Direction & 2 & 48 & $4$ entities $\times\,3$ gender $\times\,4$ nationality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Attribute groups vary across four occupations, four objects, three question forms, and three verb pairs. Scope groups vary the attribute owner between subject and parent. The compiler rejects conflicting labels and verifies that one-field changes preserve other clauses. The 920-question panel contains complete active-pool groups. All 7,316 questions have recorded exposure before selection.
+
+\paragraph{Complete forward model.}
+The causal system has width $d=288$, eight dyadic PFH cells, and a tied embedding/readout over the existing 184-symbol whitespace vocabulary. At level $i\in\{0,\ldots,7\}$ and position $t\ge2^i$,
+\begin{equation}
+\begin{aligned}
+u_{i,t}&=P_i[x_{i,t};x_{i,t-2^i}],\\
+x_{i+1,t}&=x_{i,t}+H_i\!\left(\phi_{i,2}(\phi_{i,1}(u_{i,t}))\right),\\
+\phi_{i,j}(u)&=u+1.25\tanh(d_{i,j}\odot u+b_{i,j}).
+\end{aligned}
+\label{eq:cfq-forward}
+\end{equation}
+Earlier positions pass through unchanged. Here $P_i\in\mathbb R^{288\times576}$ and $H_i\in\mathbb R^{288\times288}$ are trainable, while the signs $d_{i,j}$ and biases $b_{i,j}$ are fixed. The output is $E^\top x_{8,t}+b_{\rm out}$, with the input embedding $E$. The parameter count is $8(576\cdot288+288^2)+184\cdot288+184=2,043,832$. The continuation changes neither this model nor its fixed buffers.
+
+\paragraph{Updates and supervision.}
+We restore the source model and AdamW state at update 4,250. The continuation uses seed 101, BF16 on an RTX 4060 Ti, learning rate $10^{-3}$, weight decay .01, and gradient clipping at 1.0. Each update contains two attribute groups, one scope group, one named/standalone/direction group in rotation, 32 original background rows, and 32 earlier grouped rows: 255 or 256 rows. The query head, each semantic clause, and the closing structure each share one supervision unit, normalized per row. Improvement is measured for this joint construction and continuation procedure.
+
+\paragraph{Acceptance and checkpoint selection.}
+Greedy decoding is evaluated at update 1 and every 500 updates through 6,000. Selection takes the first maximum of complete query-head and clause-set accuracy; tables report complete-string equality. Both give $920/920$ at update 1,500 and $7,316/7,316$ over the domain. First completion takes 75.0 seconds. The full continuation takes 294.5 seconds including periodic acceptance, 284.9 seconds excluding it; peak allocated memory is 1,521.5 MiB. These times exclude data construction and final exhaustive decoding.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Query continuation ledger. All entries count exact complete output strings. The earlier-question panel is a separate readout outside the newly compiled specification; its results remain recorded alongside target completion.}
+\label{tab:cfq-ledger}
+\begin{tabular}{lrrr}
+\toprule
+Readout & Source state & Selected, $+1,500$ & Terminal, $+6,000$ \\
+\midrule
+New acceptance panel & $299/920$ & $920/920$ & $919/920$ \\
+Complete new domain & --- & $7,316/7,316$ & --- \\
+Earlier-question panel & $561/1,659$ & $336/1,659$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The earlier panel has 237 retained, 324 lost, 99 newly correct, and 999 persistently incorrect outputs. Background replay is present; complete control groups and selection target the new domain. Selected and terminal states, group memberships, exposures, and outputs remain archived.
+
+\Needspace{10\baselineskip}
+\paragraph{New-question probe construction.}
+The subsequent probes use the same seed-101 checkpoint at continuation update 1,500. Before inference, sampling seed 1211 selects 256 questions per family after excluding every exact question in the complete source and continuation pools. Attribute-order probes swap adjacent gender and nationality words and preserve the reference query. Entity probes replace M0--M3 by existing vocabulary symbols M4--M9 in both question and reference. Action probes combine supplied single-action questions with identical remaining fields; their references are the union of the two clause sets. The pairs are edit/executive-produce, direct/produce, and direct/executive-produce, outside the continuation's three configured pairs. We select 128 pairs and evaluate both orders. These probes test new complete questions; the constituent words and relations are already present in the source data.
+
+Greedy decoding generates each query without reference tokens or answer repair. Exact-string and query-head-plus-clause-set counts agree. Of the 256 action questions, 248 also have complete reference queries absent from both earlier pools; 244 of those are exact. Both orders are correct in 125 of 128 pairs. All four action errors replace executive production by ordinary production. In the entity panel, 212 of 214 errors preserve the remaining output after abstracting entity identifiers; the original outputs remain scored as errors. M4 and M5 give $11/40$ and $31/49$, while M6--M9 give $0/167$. The corresponding 705 supplied source questions are all exact. The 1,473-query generation pass takes 1.25 seconds on the RTX 4060 Ti, excluding setup and data construction. The checkpoint hash is unchanged. This is a subsequent read-only probe of the previously selected state.
 
 \end{document}

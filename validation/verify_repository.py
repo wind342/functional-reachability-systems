@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_PDF_SHA256 = "ab11f001e3e94385a82f5761362d1a37e243e7a7028a09daa610257da8bd59b2"
+EXPECTED_PDF_SHA256 = "dbda625a8fe803976b9bfe4bc0a1fdbd733d91477ab7dabedb51ba82d2b41cd7"
 EXPECTED_FULL_SHA256 = "285d0d628e6d93aa5e02e9a59ad44d48b304abd3b34ce3b959d2d9333d2b7589"
 EXPECTED_PARTS = {
     "TMLR_Functional_Reachability_Systems_Full_Evidence.zip.part01": "4c178b1f9aade64aa6e89b55e94e05411212480f8bb3dee71321cbf65d455fa5",
@@ -34,7 +34,8 @@ def main() -> None:
         raise AssertionError("paper PDF hash mismatch")
 
     sums = (ROOT / "evidence" / "RELEASE_SHA256SUMS.txt").read_text(encoding="utf-8")
-    if EXPECTED_PDF_SHA256 not in sums or EXPECTED_FULL_SHA256 not in sums:
+    current = (ROOT / "evidence" / "CURRENT_SHA256SUMS.txt").read_text(encoding="utf-8")
+    if EXPECTED_PDF_SHA256 not in current or EXPECTED_FULL_SHA256 not in sums:
         raise AssertionError("authoritative release hashes missing")
 
     part_sums = (ROOT / "evidence" / "FULL_EVIDENCE_PARTS_SHA256SUMS.txt").read_text(

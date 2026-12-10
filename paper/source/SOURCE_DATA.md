@@ -124,3 +124,76 @@ constraint result, and the v42 no-training replay. The manuscript validator
 recomputes the v40 opening counts from archived generations, checks the v41
 generation rates and exact-span endpoints, and verifies the v42 matched-decoder
 surface counts and 32-token semantic readout.
+
+## Goal-directed functional constraint training
+
+Figure `fig9_goal_directed_training.pdf` is a procedural schematic with no
+empirical values. Source: `figures/build_fig9_goal_directed_training.py`.
+The control table describes the actual variation, invariance, removal, and
+scope construction below.
+
+- Frozen protocol: `experiments/cfq_functional_controls_v5/PROTOCOL.md`
+- Data compiler: `experiments/cfq_functional_controls_v5/build_data.py`
+- Continuation: `experiments/cfq_functional_controls_v5/train_controls.py`
+- Model: `experiments/cfq_reach_semantic_closure_v2/model.py`
+- Decoder: `experiments/cfq_reach_goal_constraints_v4/run.py`
+- Input pairs: `data_private/cfq_official/processed/mcd1_functional_controls_v5/constraints.jsonl`
+- Exact groups: `data_private/cfq_official/processed/mcd1_functional_controls_v5/GROUPS.json`
+- Fixed panel: `data_private/cfq_official/processed/mcd1_functional_controls_v5/PURPOSE_PANEL.json`
+- Source schema witnesses: `data_private/cfq_official/processed/mcd1_functional_controls_v5/SCHEMA_EVIDENCE.json`
+- Data hashes: `data_private/cfq_official/processed/mcd1_functional_controls_v5/MANIFEST.json`
+- Run directory: `output/cfq_functional_controls_v5/seed101/`
+- Prior-panel baseline: `output/cfq_reach_goal_constraints_v4/diagnosis_v1/provided_control_predictions.jsonl.gz`
+
+The run directory contains `CONFIG.json`, `SUMMARY.json`, `HISTORY.jsonl`,
+`FUNCTIONAL_OUTPUTS.jsonl.gz`, `EXPOSURE.json`, `READOUT_METADATA.json`,
+`VALIDATION.json`, and the selected/terminal checkpoints. Before, selected,
+and terminal panel outputs are stored separately. The reused raw decoder's
+unused seen/unseen flags are not exposure evidence; actual presentation
+counts are recorded in `EXPOSURE.json` and the primary functional outputs.
+
+Tables `tab:cfq-repair`, `tab:cfq-groups`, and `tab:cfq-ledger` are rebuilt
+from complete-string equality and exact group membership. The emitted
+`figure_data/tab_cfq_functional_acceptance.csv` contains the counts.
+No correctness flag is used as the source of a score. The selected checkpoint
+is the first maximum on the fixed panel, at continuation step 1,500.
+Construction, joint exposure, supervision allocation, and further training
+form one engineering intervention; this run does not isolate their individual
+causal contributions. No official benchmark score is reported for this pool.
+
+The manuscript includes the unchanged earlier-panel readout in Appendix E.
+All its raw predictions and transition counts remain in the original run.
+
+## Added reference provenance
+
+- CFQ source: https://openreview.net/forum?id=SygcCnNKwr
+- Behavioral test specifications: https://aclanthology.org/2020.acl-main.442/
+- Relational training groups: https://arxiv.org/abs/2104.04718
+- Counterexample-guided data augmentation: https://www.ijcai.org/proceedings/2018/286
+
+These sources identify relevant prior components. The manuscript's method
+contribution is the integrated functional specification, constraint compilation,
+joint solving, and acceptance-driven repair procedure and its reported evidence.
+
+## Subsequent CFQ generalization probes
+
+- Probe protocol: `experiments/cfq_v5_generalization_probe_v1/PROTOCOL.md`
+- Probe generator and inference: `experiments/cfq_v5_generalization_probe_v1/run_probe.py`
+- Executed source snapshot: `output/cfq_v5_generalization_probe_v1/RUN_SOURCE_EXECUTED.py`
+- Selected model: `output/cfq_functional_controls_v5/seed101/best.pt`
+- Questions fixed before inference: `output/cfq_v5_generalization_probe_v1/QUESTIONS.jsonl`
+- Actual generated strings: `output/cfq_v5_generalization_probe_v1/PREDICTIONS.jsonl.gz`
+- Configuration and source hashes: `output/cfq_v5_generalization_probe_v1/CONFIG.json`
+- Direct recount and error details: `output/cfq_v5_generalization_probe_v1/INSPECTION.json`
+- Readout summary: `output/cfq_v5_generalization_probe_v1/SUMMARY.json`
+
+The new rows of Table `tab:cfq-repair` are independently rebuilt by
+`validate_generalization.py` into `figure_data/tab_cfq_generalization.csv`.
+The probe checks 768 questions absent from the entire v4 and v5 pools, plus
+705 supplied source questions. It retains the original selected checkpoint;
+no new question influences training or checkpoint choice. New action pairs are
+outside v5's configured pair list, not claimed absent from all earlier complex
+questions. Full-reference-query novelty is checked separately (244/248 exact).
+Entity identifier abstraction is used only to locate errors; original complete
+outputs determine every score. The initial parameter-count metadata correction
+is preserved in the probe directory and does not change outputs or checkpoints.

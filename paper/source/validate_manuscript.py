@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 from statistics import median
+from validate_functional_training import validate as validate_functional_training
 
 
 HERE = Path(__file__).resolve().parent
@@ -663,6 +664,7 @@ def main() -> None:
         "fig6_reach_evolution.pdf",
         "fig7_constraint_reverse_lookup.pdf",
         "fig8_data_determination.pdf",
+        "fig9_goal_directed_training.pdf",
     ]
     for name in figures:
         require((HERE / "figures" / name).is_file(), f"missing figure: {name}")
@@ -690,8 +692,10 @@ def main() -> None:
         require(anchor in tex, f"missing manuscript anchor: {anchor}")
     require((HERE / "main.pdf").is_file(), "main.pdf has not been compiled")
 
+    functional_training = validate_functional_training()
     report = {
         "status": "PASS",
+        "goal_directed_functional_training": functional_training,
         "exact_function_source_validation": "PASS",
         "exact_figure_source_tables_verified": len(table_hashes),
         "scale_rows_recomputed_from_json": len(expected),

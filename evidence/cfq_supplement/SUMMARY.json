@@ -1,0 +1,74 @@
+{
+  "status": "COMPLETE",
+  "parameters": 2043832,
+  "selected_step": 1500,
+  "inference_seconds": 1.2518852000066545,
+  "by_family": {
+    "provided_anchor": {
+      "rows": 705,
+      "strict_correct": 705,
+      "complete_correct": 705,
+      "query_head_correct": 705,
+      "gender_correct": 705,
+      "nationality_correct": 705,
+      "all_source_anchors_correct": 705,
+      "complete_with_correct_source_anchors": 705
+    },
+    "attribute_order": {
+      "rows": 256,
+      "strict_correct": 256,
+      "complete_correct": 256,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 256,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 256
+    },
+    "entity_binding": {
+      "rows": 256,
+      "strict_correct": 42,
+      "complete_correct": 42,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 255,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 42
+    },
+    "action_composition": {
+      "rows": 256,
+      "strict_correct": 252,
+      "complete_correct": 252,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 256,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 252
+    }
+  },
+  "paired_action_order": {
+    "groups": 128,
+    "both_correct": 125,
+    "same_clause_set_both_orders": 126
+  },
+  "decoder_check": {
+    "maximum_logit_difference": 3.814697265625e-06,
+    "decisions_equal": true
+  },
+  "checkpoint_unchanged": true,
+  "new_question_overlap": 0,
+  "raw_decoder_statistics": {
+    "rows": 1473,
+    "correct": 1255,
+    "invalid": 0,
+    "seen_question": 705,
+    "seen_program": 970,
+    "unseen_question_rows": 768,
+    "unseen_question_correct": 550,
+    "unseen_program_rows": 503,
+    "unseen_program_correct": 285,
+    "exact_match": 0.8520027155465038,
+    "unseen_question_exact_match": 0.7161458333333334,
+    "unseen_program_exact_match": 0.5666003976143141,
+    "seconds": 1.2514561000134563
+  }
+}

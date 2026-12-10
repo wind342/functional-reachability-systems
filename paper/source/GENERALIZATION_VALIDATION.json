@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "counts": {
+    "provided_anchor": {
+      "rows": 705,
+      "correct": 705
+    },
+    "entity_binding": {
+      "rows": 256,
+      "correct": 42,
+      "new_program_rows": 255,
+      "new_program_correct": 41
+    },
+    "attribute_order": {
+      "rows": 256,
+      "correct": 256
+    },
+    "action_composition": {
+      "rows": 256,
+      "correct": 252,
+      "new_program_rows": 248,
+      "new_program_correct": 244
+    }
+  },
+  "new_question_overlap": 0,
+  "source_checkpoint_unchanged": true,
+  "both_orders_correct": 125,
+  "entity_only_errors": 212,
+  "source_sha256": {
+    "output\\cfq_v5_generalization_probe_v1\\QUESTIONS.jsonl": "f7c31c9692b2bb2b32c7bac720433575be5c7bf1a8287b24f48cc2d704aa39ee",
+    "output\\cfq_v5_generalization_probe_v1\\PREDICTIONS.jsonl.gz": "6255dca25c636e9a4700c0df89274e60d45a414bca6c513c3fd242496c0b0863",
+    "output\\cfq_v5_generalization_probe_v1\\CONFIG.json": "06753de97b5a45255a04f982cddffa9ce07d301a55fd7c515b8650ea8e68ffbc",
+    "output\\cfq_v5_generalization_probe_v1\\SUMMARY.json": "55b17e2d91f9a8ea072a6d336a8df1a97f811e727d82d0e41840de90a1eb68a3"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "supplement_files": 148,
+  "checkpoints_safely_loaded": 3,
+  "extracted_gpu_inference": "PASS",
+  "reproduced_counts": {
+    "provided_anchor": {
+      "rows": 705,
+      "strict_correct": 705,
+      "complete_correct": 705,
+      "query_head_correct": 705,
+      "gender_correct": 705,
+      "nationality_correct": 705,
+      "all_source_anchors_correct": 705,
+      "complete_with_correct_source_anchors": 705
+    },
+    "attribute_order": {
+      "rows": 256,
+      "strict_correct": 256,
+      "complete_correct": 256,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 256,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 256
+    },
+    "entity_binding": {
+      "rows": 256,
+      "strict_correct": 42,
+      "complete_correct": 42,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 255,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 42
+    },
+    "action_composition": {
+      "rows": 256,
+      "strict_correct": 252,
+      "complete_correct": 252,
+      "query_head_correct": 256,
+      "gender_correct": 256,
+      "nationality_correct": 256,
+      "all_source_anchors_correct": 256,
+      "complete_with_correct_source_anchors": 252
+    }
+  },
+  "zip_sha256": "3d5f1fec29d4c37c1a175c5f04a2d1f87b5985ec7ac7a11b3bce8f1cbe29cc03",
+  "paper_sha256": "dbda625a8fe803976b9bfe4bc0a1fdbd733d91477ab7dabedb51ba82d2b41cd7",
+  "base_full_archive_unchanged": true
+}

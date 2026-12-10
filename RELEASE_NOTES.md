@@ -1,29 +1,22 @@
-# Functional Reachability Systems v1r4
+# Current manuscript and CFQ supplement
 
-This is the authoritative public preprint and evidence release for
-*Functional Reachability Systems: Architecture Supplies the Family, Data Determine the Function*.
+The current 21-page manuscript adds exact generation on new attribute orders
+(256/256), action combinations (252/256), and entity rebinding (42/256), using
+the original selected checkpoint without additional training. The supplied
+7,316-query specification and 705 original probe anchors remain exact.
 
-## Included assets
+Release v1r5-supplement contains:
+- Functional_Reachability_Systems.pdf
+- FRS_CFQ_Functional_Generalization_Supplement.zip (148 files; 72.16 MB)
+- SHA256SUMS.txt
 
-- `TMLR_Functional_Reachability_Systems_Anonymous.pdf`: 16-page manuscript.
-- `TMLR_Functional_Reachability_Systems_Reviewer_Package.zip`: compact package with 1,058 verified files and complete manuscript-anchor inputs.
-- `TMLR_Functional_Reachability_Systems_Full_Evidence.zip.part01` through `.part04`: bytewise parts of the full archive, containing 1,881 verified files and 484 archived state files.
+The supplement includes control groups, source pools, complete outputs, three
+model/optimizer state files, inference code, a standalone count/hash validator,
+and the revised manuscript source. Model loading uses weights_only=True.
 
-The four full-evidence parts reconstruct the original ZIP with SHA-256:
+The v1r4 reviewer package and four full-evidence parts are unchanged. Their
+embedded 16-page paper is historical. The full archive remains
+285d0d628e6d93aa5e02e9a59ad44d48b304abd3b34ce3b959d2d9333d2b7589.
 
-```text
-285d0d628e6d93aa5e02e9a59ad44d48b304abd3b34ce3b959d2d9333d2b7589
-```
-
-Part-level checksums are tracked in `evidence/FULL_EVIDENCE_PARTS_SHA256SUMS.txt`.
-The repository script `scripts/join_full_evidence.py` reconstructs and verifies
-the archive without altering its contents.
-
-## Validation status
-
-- Reviewer package: PASS, 1,058 files verified.
-- Full package: PASS, 1,881 files verified.
-- Archived state files: 484.
-- Manuscript-anchor recomputation: PASS.
-- Machine-local path scan: PASS.
-- Checkpoint loading uses `weights_only=True`.
+See evidence/CURRENT_SHA256SUMS.txt for current paper/supplement checksums and
+evidence/RELEASE_SHA256SUMS.txt for the original base-release checksums.
