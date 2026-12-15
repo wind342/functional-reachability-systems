@@ -4,7 +4,7 @@
 
 **Architecture Supplies the Family, Data Determine the Function**
 
-[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Current paper and supplement](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r7-supplement) · [Base evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
+[Read the paper](paper/Functional_Reachability_Systems.pdf) · [Read the 16-paper collected portfolio](paper/Functional_Reachability_Collected_Portfolio_16_Papers.pdf) · [Claim–evidence matrix](evidence/CLAIM_EVIDENCE_MATRIX.md) · [Current paper and supplement](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r7-supplement) · [Base evidence](https://github.com/wind342/functional-reachability-systems/releases/tag/v1r4)
 
 ![Functional Reachability Systems from Reach1 to Reach2](assets/reach_evolution.png)
 
